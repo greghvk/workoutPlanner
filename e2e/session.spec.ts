@@ -105,7 +105,12 @@ test('a workout in progress survives a reload and is resumed from the start page
   await expect(bench.getByRole('list', { name: 'Bench Press sets' })).toContainText('50 kg × 8')
 
   await page.goto('/')
-  await page.getByRole('link', { name: 'Start workout' }).click()
+  await page.getByRole('link', { name: /Continue workout/ }).click()
+  await expect(page).toHaveURL(/\/session\/active$/)
+  await expect(bench.getByRole('list', { name: 'Bench Press sets' })).toContainText('50 kg × 8')
+
+  // Going to the start page also leads back to the workout in progress.
+  await page.goto('/session/start')
   await expect(page).toHaveURL(/\/session\/active$/)
   await expect(bench.getByRole('list', { name: 'Bench Press sets' })).toContainText('50 kg × 8')
 })
