@@ -57,6 +57,8 @@ test('log, edit and delete sets, then finish', async ({ page }) => {
   await page.getByLabel('Notes').fill('Felt strong. Left side especially.')
   await page.getByRole('button', { name: 'Finish workout' }).click()
   await expect(page).toHaveURL(/\/history\/sessions\//)
+  await expect(page.getByRole('heading', { level: 1, name: 'Push Day' })).toBeVisible()
+  await expect(page.getByLabel('Notes')).toHaveValue('Felt strong. Left side especially.')
 })
 
 test('shows last time, prefills from it and flags personal records', async ({ page }) => {
