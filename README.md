@@ -25,3 +25,7 @@ Live at https://workout-planner-snowy-psi.vercel.app (install from this address:
 
 Hosted on Vercel as a static site (`vercel.json` rewrites all paths to `index.html`).
 All data stays on the device in IndexedDB; the host only serves the app's files.
+
+Vercel only deploys commits whose author it can match to the account owner. This repo sets
+`git config user.email 35141671+greghvk@users.noreply.github.com` (the GitHub noreply address);
+commits from an unrecognised address show “Deployment was blocked” on GitHub.
