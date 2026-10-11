@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   addDays,
   dayNumberOf,
+  fromDayNumber,
   isLocalDate,
   localDayNumber,
   parseLocalDate,
@@ -30,6 +31,8 @@ describe('local dates', () => {
     expect(toLocalDate(new Date(2026, 0, 5, 0, 0))).toBe('2026-01-05')
     expect(parseLocalDate('2026-10-11').getHours()).toBe(0)
     expect(dayNumberOf('1970-01-02')).toBe(1)
+    expect(fromDayNumber(dayNumberOf('2026-10-11'))).toBe('2026-10-11')
+    expect(fromDayNumber(dayNumberOf('2026-03-29'))).toBe('2026-03-29')
   })
 
   it('validates dates', () => {

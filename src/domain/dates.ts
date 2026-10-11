@@ -10,6 +10,11 @@ export function localDayNumber(date: Date): number {
   return Math.round(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / MS_PER_DAY)
 }
 
+/** The 'YYYY-MM-DD' date for a day number from `localDayNumber`. */
+export function fromDayNumber(dayNumber: number): LocalDate {
+  return toLocalDate(new Date(1970, 0, 1 + dayNumber))
+}
+
 /** The local calendar date of `date` (default: now) as 'YYYY-MM-DD'. */
 export function toLocalDate(date: Date = new Date()): LocalDate {
   const y = String(date.getFullYear()).padStart(4, '0')

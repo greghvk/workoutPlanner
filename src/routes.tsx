@@ -2,6 +2,7 @@ import type { RouteObject } from 'react-router'
 import { HomePage } from './features/home/HomePage'
 import { ActiveSessionPage } from './features/session/ActiveSessionPage'
 import { StartSessionPage } from './features/session/StartSessionPage'
+import { WeightPage } from './features/weight/WeightPage'
 import { ExerciseEditPage } from './features/library/ExerciseEditPage'
 import { ExerciseListPage } from './features/library/ExerciseListPage'
 import { WorkoutEditPage } from './features/library/WorkoutEditPage'
@@ -16,7 +17,7 @@ export const routes: RouteObject[] = [
       { path: '/', element: <HomePage /> },
       { path: '/session/start', element: <StartSessionPage /> },
       { path: '/session/active', element: <ActiveSessionPage /> },
-      { path: '/weight', element: <PlaceholderPage title="Weight" /> },
+      { path: '/weight', element: <WeightPage /> },
       { path: '/history', element: <PlaceholderPage title="History" /> },
       {
         path: '/history/sessions/:id',

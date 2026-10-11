@@ -1,0 +1,67 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.readout {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  min-height: 2.5rem;
+}
+
+.readoutValue {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-variant-numeric: tabular-nums;
+}
+
+.readoutLabel {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.grid {
+  stroke: var(--color-border);
+  stroke-width: 1;
+}
+
+.axisText {
+  fill: var(--color-text-muted);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.line {
+  fill: none;
+  stroke: var(--color-accent-text);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.dot {
+  fill: var(--color-accent-text);
+}
+
+.selected {
+  fill: var(--color-text);
+  stroke: var(--color-accent);
+  stroke-width: 3;
+}
+
+.cursor {
+  stroke: var(--color-text-muted);
+  stroke-dasharray: 3 3;
+}
