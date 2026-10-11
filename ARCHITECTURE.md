@@ -13,7 +13,7 @@ See [REQUIREMENTS.md](REQUIREMENTS.md) for what we're building.
 | Charts  | **Small custom SVG line chart**                                                                            | Only 2 charts; full control over the minimalist look; no heavy dependency                                |
 | Styling | **Plain CSS + CSS variables** (design tokens), CSS modules                                                 | No framework lock-in; single dark "Destruction" theme; fonts bundled via Fontsource so they work offline |
 | Tests   | **Vitest** + `fake-indexeddb` for logic and data; **Playwright** e2e in the installed Chrome at phone size | Domain logic is pure; user flows are checked in a real browser, including offline                        |
-| Hosting | Any static HTTPS host (GitHub Pages / Netlify / Vercel)                                                    | PWA install requires HTTPS                                                                               |
+| Hosting | **Vercel** (static site)                                                                                   | PWA install requires HTTPS                                                                               |
 
 No backend. Adding sync later means adding a sync layer next to Dexie (every record has a stable `id` and `updatedAt`), not a rewrite.
 
@@ -40,7 +40,7 @@ Session {                    // one performed workout
   id: ID; workoutId?: ID; workoutName?: string;   // snapshot of name
   exerciseIds: ID[];         // order shown in the session
   startedAt: number; endedAt?: number;            // endedAt unset = active
-  date: LocalDate;           // from startedAt; used for week dots and history
+  date: LocalDate;           // from startedAt; used for this week and history
   notes?: string; updatedAt: number;
 }
 
@@ -83,13 +83,15 @@ src/
     db.ts            Dexie schema + versions/migrations
     errors.ts        ValidationError (message safe to show the user), NotFoundError
     validate.ts      shared input checks (names, whole numbers, kilograms)
-    repos/           exercises, workouts, sessions, sets, weights
+    repos/           exercises, workouts, sessions, sets, weights, records
     backup.ts        export/import JSON (validated, versioned)
   ui/
-    components/      Button, Card, LineChart, Stepper, Sheet, ...
+    components/      Button, Field, Segmented, List, PageHeader, AddExercise, ...
+    chart/           LineChart (SVG) and axis scaling
+    hooks/           small shared hooks
     styles/          tokens.css (colors, spacing, type), global.css
   features/
-    home/            front page: quote, week dots, latest PR, actions
+    home/            front page: quote, this-week poster, latest PR, actions
     weight/          log + chart + list
     session/         start, active logging, previous-performance panel
     history/         sessions, exercise history/progress
@@ -127,8 +129,8 @@ Each milestone ends with something usable and is tested before moving on.
 7. ✅ **Home page.** Quote of the day (done early: `content/quotes.ts`, grow the list over time), this week as a bro-split poster, latest PR, actions, and Continue workout. Visual polish pass.
 8. ✅ **Data safety & PWA polish.** Persistent storage request, export/import with validation, offline check, icons and splash, iOS install guidance.
 
-## Open questions
+## Settled decisions
 
-Settled: hosted on Vercel at https://workout-planner-snowy-psi.vercel.app; visual style is "Destruction" (see REQUIREMENTS.md §1; reference posters in `docs/design/`).
-
-- This week on the home page: render it as a bro-split poster (one row per day: brush-script day name, what was trained, "REST." otherwise)? Decide in milestone 7.
+- Hosted on Vercel at https://workout-planner-snowy-psi.vercel.app.
+- Visual style is "Destruction" (see REQUIREMENTS.md §1; reference posters in `docs/design/`).
+- This week on the home page is a bro-split poster (one row per day: brush-script day name, what was trained, "REST." otherwise), not dots.

@@ -10,7 +10,7 @@ Single user, installable web app (PWA), local-first, works offline. All weights 
   _"Practice like you've never won, play like you've never lost." — Michael Jordan_.
   Every quote keeps its real wording and attribution and gets a deadpan bro-split punchline underneath
   (e.g. _"Train like you've never trained right. Today: LEFT."_). Quotes cycle when the list runs out.
-- **This week**: 7 dots (Mon–Sun), filled for each day a workout was logged. No streak counter — nothing punishes a missed day.
+- **This week**: a bro-split poster, one row per day (Mon–Sun): the day name in brush script, then what was trained that day, or "REST." if nothing was logged. No streak counter — nothing punishes a missed day.
 - **Latest personal record**, e.g. "New PR: Bench Press 80 kg × 6 · 3 days ago" (hidden if none yet).
 - One-tap actions:
   - Start workout — or **Continue workout** if one is in progress
