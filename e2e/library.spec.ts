@@ -35,7 +35,7 @@ test('build a workout, reorder it and edit it later', async ({ page }) => {
   await page.getByLabel('Name', { exact: true }).fill('Leg Day')
   await page.getByLabel('Add an exercise').selectOption({ label: 'Squat' })
 
-  await page.getByLabel('Or create a new one').fill('Wall Sit')
+  await page.getByLabel('Create an exercise').fill('Wall Sit')
   await page.getByLabel('Its type').selectOption({ label: 'Time' })
   await page.getByRole('button', { name: 'Create and add' }).click()
 

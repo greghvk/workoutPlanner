@@ -2,15 +2,16 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { useState, type FormEvent } from 'react'
 import { useNavigate, useParams } from 'react-router'
 import { db } from '../../data/db'
-import { createExercise, listExercises } from '../../data/repos/exercises'
+import { listExercises } from '../../data/repos/exercises'
 import { createWorkout, deleteWorkout, getWorkout, updateWorkout } from '../../data/repos/workouts'
-import type { Exercise, ExerciseType, ID, Workout, WorkoutItem } from '../../domain/model'
+import type { Exercise, ID, Workout, WorkoutItem } from '../../domain/model'
 import { Button, ConfirmButton } from '../../ui/components/Button'
-import { ErrorText, SelectField, Stepper, TextField } from '../../ui/components/Field'
+import { AddExercise } from '../../ui/components/AddExercise'
+import { ErrorText, Stepper, TextField } from '../../ui/components/Field'
 import { SectionTitle } from '../../ui/components/List'
 import { PageHeader } from '../../ui/components/PageHeader'
 import { Stack } from '../../ui/components/Stack'
-import { EXERCISE_TYPE_LABELS, parseNumber } from '../../ui/format'
+import { parseNumber } from '../../ui/format'
 import { useAction } from '../../ui/hooks/useAction'
 import styles from './WorkoutEditPage.module.css'
 
@@ -87,11 +88,8 @@ function WorkoutForm({
   const isNew = workout === undefined
   const navigate = useNavigate()
   const { run, error, pending } = useAction()
-  const quickAdd = useAction()
   const [name, setName] = useState(workout?.name ?? '')
   const [items, setItems] = useState<DraftItem[]>(() => workout?.items.map(toDraft) ?? [])
-  const [newName, setNewName] = useState('')
-  const [newType, setNewType] = useState<ExerciseType>('weight_reps')
 
   const byId = new Map(exercises.map((e) => [e.id, e]))
   const available = exercises.filter(
@@ -108,19 +106,6 @@ function WorkoutForm({
       return next
     })
   const removeItem = (index: number) => setItems((list) => list.filter((_, i) => i !== index))
-
-  function addExisting(exerciseId: string) {
-    const exercise = byId.get(exerciseId)
-    if (exercise) setItems((list) => [...list, newDraft(exercise)])
-  }
-
-  async function addNew() {
-    const created = await quickAdd.run(() => createExercise({ name: newName, type: newType }))
-    if (created) {
-      setItems((list) => [...list, newDraft(created)])
-      setNewName('')
-    }
-  }
 
   async function save(event: FormEvent) {
     event.preventDefault()
@@ -222,46 +207,10 @@ function WorkoutForm({
                 )
               })}
 
-              <div className={styles.addBox}>
-                {available.length > 0 && (
-                  <SelectField
-                    label="Add an exercise"
-                    value=""
-                    onChange={(e) => addExisting(e.target.value)}
-                  >
-                    <option value="" disabled>
-                      Choose…
-                    </option>
-                    {available.map((e) => (
-                      <option key={e.id} value={e.id}>
-                        {e.name}
-                      </option>
-                    ))}
-                  </SelectField>
-                )}
-                <TextField
-                  label="Or create a new one"
-                  value={newName}
-                  onChange={(e) => setNewName(e.target.value)}
-                  placeholder="Exercise name"
-                  maxLength={60}
-                />
-                <SelectField
-                  label="Its type"
-                  value={newType}
-                  onChange={(e) => setNewType(e.target.value as ExerciseType)}
-                >
-                  {Object.entries(EXERCISE_TYPE_LABELS).map(([value, label]) => (
-                    <option key={value} value={value}>
-                      {label}
-                    </option>
-                  ))}
-                </SelectField>
-                <ErrorText>{quickAdd.error}</ErrorText>
-                <Button onClick={addNew} disabled={newName.trim() === '' || quickAdd.pending}>
-                  Create and add
-                </Button>
-              </div>
+              <AddExercise
+                available={available}
+                onAdd={(exercise) => setItems((list) => [...list, newDraft(exercise)])}
+              />
             </Stack>
           </section>
 

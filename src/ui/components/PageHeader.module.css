@@ -27,7 +27,6 @@
   text-transform: uppercase;
 }
 
-.title::after {
-  content: '.';
+.stop {
   color: var(--color-accent-text);
 }

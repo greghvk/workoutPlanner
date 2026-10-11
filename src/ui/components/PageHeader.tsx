@@ -12,7 +12,15 @@ export function PageHeader({ title, backTo = '/' }: Props) {
       <Link to={backTo} className={styles.back}>
         ← Back
       </Link>
-      <h1 className={styles.title}>{title}</h1>
+      <h1 className={styles.title}>
+        {title}
+        {/* The poster's full stop, unless the title already ends in punctuation. */}
+        {!/[.!?]$/.test(title) && (
+          <span className={styles.stop} aria-hidden="true">
+            .
+          </span>
+        )}
+      </h1>
     </header>
   )
 }

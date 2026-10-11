@@ -1,0 +1,26 @@
+.workout {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+  width: 100%;
+  padding: var(--space-4) var(--space-4);
+  border: 0;
+  border-left: 3px solid var(--color-accent);
+  background: var(--color-surface);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.workoutName {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.workoutMeta {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
