@@ -4,9 +4,10 @@ A personal health tracker, starting with body weight and strength training.
 Single user, installable web app (PWA), local-first, works offline. All weights in **kg**.
 
 ## 1. Front page
+
 - Minimalist and aesthetic; its purpose is to make the user feel good.
 - **Quote of the day**: a different inspirational quote each day, e.g.
-  *"Practice like you've never won, play like you've never lost." — Michael Jordan*.
+  _"Practice like you've never won, play like you've never lost." — Michael Jordan_.
   Quotes cycle when the list runs out.
 - **This week**: 7 dots (Mon–Sun), filled for each day a workout was logged. No streak counter — nothing punishes a missed day.
 - **Latest personal record**, e.g. "New PR: Bench Press 80 kg × 6 · 3 days ago" (hidden if none yet).
@@ -17,14 +18,16 @@ Single user, installable web app (PWA), local-first, works offline. All weights 
   - Manage exercises & workouts
 
 ## 2. Weight
+
 - Log body weight for a day (defaults to today; past dates allowed). One entry per day; logging again replaces it.
 - Edit and delete entries.
 - Graph of weight over time with a toggle:
   - **Daily** — the logged value per day
-  - **7-day average** — trailing average over the previous 7 *calendar* days (time-based, so missing days don't skew it)
+  - **7-day average** — trailing average over the previous 7 _calendar_ days (time-based, so missing days don't skew it)
 - Time range selector (e.g. 1M / 3M / 1Y / All).
 
 ## 3. Exercises
+
 - Create, edit, archive exercises. Fields: name, type, optional notes.
 - Exercise types:
   - **Weight × reps** (bench press)
@@ -33,11 +36,13 @@ Single user, installable web app (PWA), local-first, works offline. All weights 
 - Exercises used in history are archived, not deleted, so history stays intact.
 
 ## 4. Workouts (templates)
+
 - A workout is a named, ordered list of exercises, each with a recommended number of sets and a rep range (e.g. 3 × 8–12), or a target duration for timed exercises.
 - Workouts are not tied to days of the week.
 - Create, edit, reorder, archive.
 
 ## 5. Logging a session
+
 - Start a session from a workout, or an empty session.
 - Add, remove and reorder exercises during the session; it doesn't have to match the template.
 - Log sets per exercise (reps + kg, or seconds).
@@ -49,19 +54,23 @@ Single user, installable web app (PWA), local-first, works offline. All weights 
 - Finish session; edit or delete sets and sessions afterwards.
 
 ## 6. History & progress
+
 - **Sessions**: list, newest first; detail view with all sets and notes; edit/delete.
 - **Exercises**: per-exercise history of all sets by session, plus a progress chart (estimated 1RM for weight × reps; max reps for bodyweight; max duration for time).
 - **Weight**: the chart and list from §2.
 
 ## 7. Personal records
+
 - Weight × reps: a new best weight at a given rep count, or a new best estimated 1RM (Epley: `w × (1 + reps/30)`).
 - Bodyweight × reps: new max reps (at the same or higher added weight).
 - Time: new longest duration.
 
 ## 8. Data safety
+
 - Request persistent browser storage.
 - **Export** all data to a JSON file; **import** it back (replaces existing data after confirmation).
 
 ## Out of scope for v1
+
 Rest timer, notes on individual sets, goal weight, cardio/distance, nutrition, sleep, Apple Health import, multiple users, multi-device sync, lb units.
 The data model should leave room to add more health metrics later.

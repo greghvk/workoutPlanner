@@ -4,16 +4,16 @@ See [REQUIREMENTS.md](REQUIREMENTS.md) for what we're building.
 
 ## Stack
 
-| Concern | Choice | Why |
-|---|---|---|
-| Build | **Vite + React + TypeScript** | Fast dev loop, typed data model |
-| Storage | **IndexedDB via Dexie** | Local-first, offline, enough for years of data; `useLiveQuery` re-renders on change |
-| Routing | **React Router** | A handful of screens |
-| PWA | **vite-plugin-pwa** (Workbox) | Installable, offline app shell |
-| Charts | **Small custom SVG line chart** | Only 2 charts; full control over the minimalist look; no heavy dependency |
-| Styling | **Plain CSS + CSS variables** (design tokens), CSS modules | Minimal, no framework lock-in; light/dark theme |
-| Tests | **Vitest** + `fake-indexeddb`; Testing Library for components | Domain logic is pure and easy to test |
-| Hosting | Any static HTTPS host (GitHub Pages / Netlify / Vercel) | PWA install requires HTTPS |
+| Concern | Choice                                                        | Why                                                                                 |
+| ------- | ------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Build   | **Vite + React + TypeScript**                                 | Fast dev loop, typed data model                                                     |
+| Storage | **IndexedDB via Dexie**                                       | Local-first, offline, enough for years of data; `useLiveQuery` re-renders on change |
+| Routing | **React Router**                                              | A handful of screens                                                                |
+| PWA     | **vite-plugin-pwa** (Workbox)                                 | Installable, offline app shell                                                      |
+| Charts  | **Small custom SVG line chart**                               | Only 2 charts; full control over the minimalist look; no heavy dependency           |
+| Styling | **Plain CSS + CSS variables** (design tokens), CSS modules    | Minimal, no framework lock-in; light/dark theme                                     |
+| Tests   | **Vitest** + `fake-indexeddb`; Testing Library for components | Domain logic is pure and easy to test                                               |
+| Hosting | Any static HTTPS host (GitHub Pages / Netlify / Vercel)       | PWA install requires HTTPS                                                          |
 
 No backend. Adding sync later means adding a sync layer next to Dexie (every record has a stable `id` and `updatedAt`), not a rewrite.
 
@@ -59,6 +59,7 @@ Meta { key: string; value: unknown }               // schemaVersion, etc.
 Indexes: `SetEntry[exerciseId+createdAt]` (previous performance, progress), `SetEntry.sessionId`, `Session.startedAt`, `Session.date`, `WeightEntry.date`.
 
 **Design decisions**
+
 - **PRs are derived, not stored.** They're computed from sets; with one user's data this is cheap and can never go stale after edits or deletes. Cache in memory if needed.
 - **Every set is written on entry**, which gives autosave and resume for free. The active session is the one with no `endedAt`.
 - **Archive, never hard-delete**, exercises and workouts referenced by history.
@@ -95,24 +96,24 @@ src/
 
 ## Routes
 
-| Path | Screen |
-|---|---|
-| `/` | Home |
-| `/session/start` | Pick a workout or start empty |
-| `/session/active` | Active session logging |
-| `/weight` | Log weight + chart + list |
-| `/history` | Tabs: Sessions · Exercises · Weight (→ `/weight`) |
-| `/history/sessions/:id` | Session detail (edit) |
-| `/history/exercises/:id` | Exercise progress chart + all sets |
-| `/library/exercises`, `/library/exercises/:id` | Exercise list / edit |
-| `/library/workouts`, `/library/workouts/:id` | Workout list / edit |
-| `/settings` | Export / import, about |
+| Path                                           | Screen                                            |
+| ---------------------------------------------- | ------------------------------------------------- |
+| `/`                                            | Home                                              |
+| `/session/start`                               | Pick a workout or start empty                     |
+| `/session/active`                              | Active session logging                            |
+| `/weight`                                      | Log weight + chart + list                         |
+| `/history`                                     | Tabs: Sessions · Exercises · Weight (→ `/weight`) |
+| `/history/sessions/:id`                        | Session detail (edit)                             |
+| `/history/exercises/:id`                       | Exercise progress chart + all sets                |
+| `/library/exercises`, `/library/exercises/:id` | Exercise list / edit                              |
+| `/library/workouts`, `/library/workouts/:id`   | Workout list / edit                               |
+| `/settings`                                    | Export / import, about                            |
 
 ## Implementation plan
 
 Each milestone ends with something usable and is tested before moving on.
 
-1. **Scaffold.** Vite + React + TS, ESLint/Prettier, Vitest, React Router, vite-plugin-pwa, design tokens and base layout, placeholder routes. Deploy a "hello" build to confirm PWA install on the phone.
+1. **Scaffold.** Vite + React + TS, oxlint/Prettier, Vitest, React Router, vite-plugin-pwa, design tokens and base layout, placeholder routes. Deploy a "hello" build to confirm PWA install on the phone.
 2. **Domain + data layer.** Dexie schema and repos; pure domain functions (`dates`, `movingAverage`, `records`, `quotes`, `prefill`) with unit tests.
 3. **Library.** Exercise CRUD (types, archive). Workout editor (add/reorder exercises, sets and rep range or target time).
 4. **Session logging.** Start from a workout or empty, then log sets with prefill, the previous-performance panel, PR highlight, add/remove/reorder exercises, notes, autosave/resume and finish.
@@ -122,5 +123,6 @@ Each milestone ends with something usable and is tested before moving on.
 8. **Data safety & PWA polish.** Persistent storage request, export/import with validation, offline check, icons and splash, iOS install guidance.
 
 ## Open questions
+
 - Hosting target: GitHub Pages, Netlify or Vercel? Only matters at milestone 1's deploy step.
 - Visual direction for the front page: e.g. calm/light with lots of whitespace, or dark with a single accent color? A quick mockup can settle this before milestone 7.

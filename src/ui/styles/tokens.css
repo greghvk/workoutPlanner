@@ -1,0 +1,53 @@
+/*
+ * Design tokens. Provisional palette: calm and warm, light by default with a dark variant
+ * following the system setting. The final visual direction is decided in milestone 7.
+ */
+:root {
+  color-scheme: light dark;
+
+  --color-bg: #f6f3ec;
+  --color-surface: #fffdf8;
+  --color-text: #1f2a24;
+  --color-text-muted: #6b716b;
+  --color-border: #e4ded1;
+  --color-accent: #b9773a;
+  --color-accent-contrast: #fffdf8;
+  --color-success: #4f7a5a;
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: ui-serif, 'New York', Georgia, 'Times New Roman', serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.75rem;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+
+  --content-width: 30rem;
+  --tap-target: 3rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #151c18;
+    --color-surface: #1f2a24;
+    --color-text: #ece7db;
+    --color-text-muted: #9aa197;
+    --color-border: #2d3a33;
+    --color-accent: #d9a066;
+    --color-accent-contrast: #151c18;
+    --color-success: #7fae89;
+  }
+}
