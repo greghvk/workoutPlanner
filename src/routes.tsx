@@ -5,6 +5,7 @@ import { SessionDetailPage } from './features/history/SessionDetailPage'
 import { HomePage } from './features/home/HomePage'
 import { ActiveSessionPage } from './features/session/ActiveSessionPage'
 import { StartSessionPage } from './features/session/StartSessionPage'
+import { SettingsPage } from './features/settings/SettingsPage'
 import { WeightPage } from './features/weight/WeightPage'
 import { ExerciseEditPage } from './features/library/ExerciseEditPage'
 import { ExerciseListPage } from './features/library/ExerciseListPage'
@@ -28,7 +29,7 @@ export const routes: RouteObject[] = [
       { path: '/library/exercises/:id', element: <ExerciseEditPage /> },
       { path: '/library/workouts', element: <WorkoutListPage /> },
       { path: '/library/workouts/:id', element: <WorkoutEditPage /> },
-      { path: '/settings', element: <PlaceholderPage title="Settings" /> },
+      { path: '/settings', element: <SettingsPage /> },
       { path: '*', element: <PlaceholderPage title="Page not found" /> },
     ],
   },

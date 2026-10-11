@@ -4,16 +4,16 @@ See [REQUIREMENTS.md](REQUIREMENTS.md) for what we're building.
 
 ## Stack
 
-| Concern | Choice                                                        | Why                                                                                                      |
-| ------- | ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| Build   | **Vite + React + TypeScript**                                 | Fast dev loop, typed data model                                                                          |
-| Storage | **IndexedDB via Dexie**                                       | Local-first, offline, enough for years of data; `useLiveQuery` re-renders on change                      |
-| Routing | **React Router**                                              | A handful of screens                                                                                     |
-| PWA     | **vite-plugin-pwa** (Workbox)                                 | Installable, offline app shell                                                                           |
-| Charts  | **Small custom SVG line chart**                               | Only 2 charts; full control over the minimalist look; no heavy dependency                                |
-| Styling | **Plain CSS + CSS variables** (design tokens), CSS modules    | No framework lock-in; single dark "Destruction" theme; fonts bundled via Fontsource so they work offline |
-| Tests   | **Vitest** + `fake-indexeddb`; Testing Library for components | Domain logic is pure and easy to test                                                                    |
-| Hosting | Any static HTTPS host (GitHub Pages / Netlify / Vercel)       | PWA install requires HTTPS                                                                               |
+| Concern | Choice                                                                                                     | Why                                                                                                      |
+| ------- | ---------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Build   | **Vite + React + TypeScript**                                                                              | Fast dev loop, typed data model                                                                          |
+| Storage | **IndexedDB via Dexie**                                                                                    | Local-first, offline, enough for years of data; `useLiveQuery` re-renders on change                      |
+| Routing | **React Router**                                                                                           | A handful of screens                                                                                     |
+| PWA     | **vite-plugin-pwa** (Workbox)                                                                              | Installable, offline app shell                                                                           |
+| Charts  | **Small custom SVG line chart**                                                                            | Only 2 charts; full control over the minimalist look; no heavy dependency                                |
+| Styling | **Plain CSS + CSS variables** (design tokens), CSS modules                                                 | No framework lock-in; single dark "Destruction" theme; fonts bundled via Fontsource so they work offline |
+| Tests   | **Vitest** + `fake-indexeddb` for logic and data; **Playwright** e2e in the installed Chrome at phone size | Domain logic is pure; user flows are checked in a real browser, including offline                        |
+| Hosting | Any static HTTPS host (GitHub Pages / Netlify / Vercel)                                                    | PWA install requires HTTPS                                                                               |
 
 No backend. Adding sync later means adding a sync layer next to Dexie (every record has a stable `id` and `updatedAt`), not a rewrite.
 
@@ -120,12 +120,12 @@ Each milestone ends with something usable and is tested before moving on.
 
 1. ✅ **Scaffold.** Vite + React + TS, oxlint/Prettier, Vitest, React Router, vite-plugin-pwa, design tokens and base layout, placeholder routes. Deploy a "hello" build to confirm PWA install on the phone.
 2. ✅ **Domain + data layer.** Dexie schema and repos; pure domain functions (`dates`, `movingAverage`, `records`, `quotes`, `prefill`) with unit tests.
-3. **Library.** Exercise CRUD (types, archive). Workout editor (add/reorder exercises, sets and rep range or target time).
-4. **Session logging.** Start from a workout or empty, then log sets with prefill, the previous-performance panel, PR highlight, add/remove/reorder exercises, notes, autosave/resume and finish.
-5. **Weight.** Log/edit/delete, SVG line chart with the Daily / 7-day average toggle and range selector.
-6. **History.** Session list and detail (edit/delete); exercise history and progress chart (reuses `LineChart`).
-7. **Home page.** Quote of the day (done early: `content/quotes.ts`, grow the list over time), this-week dots, latest PR, actions, and Continue workout. Visual polish pass.
-8. **Data safety & PWA polish.** Persistent storage request, export/import with validation, offline check, icons and splash, iOS install guidance.
+3. ✅ **Library.** Exercise CRUD (types, archive). Workout editor (add/reorder exercises, sets and rep range or target time).
+4. ✅ **Session logging.** Start from a workout or empty, then log sets with prefill, the previous-performance panel, PR highlight, add/remove/reorder exercises, notes, autosave/resume and finish.
+5. ✅ **Weight.** Log/edit/delete, SVG line chart with the Daily / 7-day average toggle and range selector.
+6. ✅ **History.** Session list and detail (edit/delete); exercise history and progress chart (reuses `LineChart`).
+7. ✅ **Home page.** Quote of the day (done early: `content/quotes.ts`, grow the list over time), this week as a bro-split poster, latest PR, actions, and Continue workout. Visual polish pass.
+8. ✅ **Data safety & PWA polish.** Persistent storage request, export/import with validation, offline check, icons and splash, iOS install guidance.
 
 ## Open questions
 

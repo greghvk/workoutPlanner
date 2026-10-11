@@ -1,6 +1,7 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { Link } from 'react-router'
 import { quotes } from '../../content/quotes'
+import { lastExportAt } from '../../data/backup'
 import { db } from '../../data/db'
 import { listPersonalRecords } from '../../data/repos/records'
 import { getActiveSession, listSessionsBetween } from '../../data/repos/sessions'
@@ -10,6 +11,7 @@ import { quoteForDate } from '../../domain/quotes'
 import { formatElapsed, formatKg, formatRelativeDay, formatSet } from '../../ui/format'
 import { useNow } from '../../ui/hooks/useNow'
 import styles from './HomePage.module.css'
+import { HomeHints } from './HomeHints'
 import { weekRows } from './week'
 
 const weekdayFormat = new Intl.DateTimeFormat('en-GB', { weekday: 'long' })
@@ -24,13 +26,16 @@ export function HomePage() {
 
   const data = useLiveQuery(async () => {
     const days = weekOf(todayDate)
-    const [active, weight, sessions, exercises, records] = await Promise.all([
-      getActiveSession(),
-      getWeight(todayDate),
-      listSessionsBetween(days[0], days[6]),
-      db.exercises.toArray(),
-      listPersonalRecords(),
-    ])
+    const [active, weight, sessions, exercises, records, lastExport, workoutCount] =
+      await Promise.all([
+        getActiveSession(),
+        getWeight(todayDate),
+        listSessionsBetween(days[0], days[6]),
+        db.exercises.toArray(),
+        listPersonalRecords(),
+        lastExportAt(),
+        db.sessions.filter((s) => s.endedAt !== undefined).count(),
+      ])
     const sets = await db.sets
       .where('sessionId')
       .anyOf(sessions.map((s) => s.id))
@@ -41,6 +46,8 @@ export function HomePage() {
       weight,
       week: weekRows(days, todayDate, sessions, sets, names),
       latestRecord: records.at(-1),
+      lastExport,
+      workoutCount,
     }
   }, [todayDate])
 
@@ -141,6 +148,10 @@ export function HomePage() {
             <span>{formatRelativeDay(data.latestRecord.session.date, todayDate)}</span>
           </span>
         </Link>
+      )}
+
+      {data && (
+        <HomeHints workoutCount={data.workoutCount} lastExportAt={data.lastExport} now={now} />
       )}
 
       <div className={styles.secondaryLinks}>

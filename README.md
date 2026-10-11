@@ -12,7 +12,8 @@ Requires Node.js 22+.
 ```sh
 npm install
 npm run dev        # dev server at http://localhost:5173
-npm run check      # typecheck + lint + format check + tests
+npm run check      # typecheck + lint + format check + unit tests
+npm run e2e        # browser tests: builds, serves and drives the app in your installed Chrome
 npm run build      # production build into dist/
 npm run preview    # serve the production build (includes the service worker)
 npm run icons      # regenerate app icons from public/icon.svg
