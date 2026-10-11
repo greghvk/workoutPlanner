@@ -1,0 +1,126 @@
+# Architecture & implementation plan
+
+See [REQUIREMENTS.md](REQUIREMENTS.md) for what we're building.
+
+## Stack
+
+| Concern | Choice | Why |
+|---|---|---|
+| Build | **Vite + React + TypeScript** | Fast dev loop, typed data model |
+| Storage | **IndexedDB via Dexie** | Local-first, offline, enough for years of data; `useLiveQuery` re-renders on change |
+| Routing | **React Router** | A handful of screens |
+| PWA | **vite-plugin-pwa** (Workbox) | Installable, offline app shell |
+| Charts | **Small custom SVG line chart** | Only 2 charts; full control over the minimalist look; no heavy dependency |
+| Styling | **Plain CSS + CSS variables** (design tokens), CSS modules | Minimal, no framework lock-in; light/dark theme |
+| Tests | **Vitest** + `fake-indexeddb`; Testing Library for components | Domain logic is pure and easy to test |
+| Hosting | Any static HTTPS host (GitHub Pages / Netlify / Vercel) | PWA install requires HTTPS |
+
+No backend. Adding sync later means adding a sync layer next to Dexie (every record has a stable `id` and `updatedAt`), not a rewrite.
+
+## Data model (IndexedDB tables)
+
+```ts
+type ID = string;            // crypto.randomUUID()
+type LocalDate = string;     // 'YYYY-MM-DD' in the user's local time zone
+
+Exercise {
+  id: ID; name: string;
+  type: 'weight_reps' | 'bodyweight_reps' | 'time';
+  notes?: string; archived: boolean;
+  createdAt: number; updatedAt: number;
+}
+
+Workout {                    // a template
+  id: ID; name: string; archived: boolean;
+  items: { exerciseId: ID; sets: number; repMin?: number; repMax?: number; targetSec?: number }[];
+  createdAt: number; updatedAt: number;
+}
+
+Session {                    // one performed workout
+  id: ID; workoutId?: ID; workoutName?: string;   // snapshot of name
+  exerciseIds: ID[];         // order shown in the session
+  startedAt: number; endedAt?: number;            // endedAt unset = active
+  date: LocalDate;           // from startedAt; used for week dots and history
+  notes?: string; updatedAt: number;
+}
+
+SetEntry {
+  id: ID; sessionId: ID; exerciseId: ID; order: number;
+  reps?: number; weightKg?: number;               // weightKg = added weight for bodyweight
+  durationSec?: number;
+  createdAt: number; updatedAt: number;
+}
+
+WeightEntry { date: LocalDate /* primary key */; weightKg: number; updatedAt: number }
+
+Meta { key: string; value: unknown }               // schemaVersion, etc.
+```
+
+Indexes: `SetEntry[exerciseId+createdAt]` (previous performance, progress), `SetEntry.sessionId`, `Session.startedAt`, `Session.date`, `WeightEntry.date`.
+
+**Design decisions**
+- **PRs are derived, not stored.** They're computed from sets; with one user's data this is cheap and can never go stale after edits or deletes. Cache in memory if needed.
+- **Every set is written on entry**, which gives autosave and resume for free. The active session is the one with no `endedAt`.
+- **Archive, never hard-delete**, exercises and workouts referenced by history.
+- **Dates are local `YYYY-MM-DD` strings** for anything day-based, so time zones don't shift a weigh-in to the wrong day.
+- **Future metrics** (sleep, steps…) can be added as new tables. An optional generic `MetricEntry { metric, date, value }` comes later if needed.
+
+## Code layout
+
+```
+src/
+  domain/            pure TS, no React/DB — fully unit tested
+    dates.ts         local-date helpers, week range
+    movingAverage.ts trailing 7-calendar-day average
+    records.ts       e1RM, PR detection, latest PR
+    quotes.ts        quote-of-the-day selection (day index % length)
+    prefill.ts       suggest set values from last session
+  data/
+    db.ts            Dexie schema + versions/migrations
+    repos/           exercises, workouts, sessions, sets, weight
+    backup.ts        export/import JSON (validated, versioned)
+  ui/
+    components/      Button, Card, LineChart, Stepper, Sheet, ...
+    styles/          tokens.css (colors, spacing, type), global.css
+  features/
+    home/            front page: quote, week dots, latest PR, actions
+    weight/          log + chart + list
+    session/         start, active logging, previous-performance panel
+    history/         sessions, exercise history/progress
+    library/         exercises & workouts CRUD
+    settings/        export / import
+  content/quotes.json
+  App.tsx, routes.tsx, main.tsx
+```
+
+## Routes
+
+| Path | Screen |
+|---|---|
+| `/` | Home |
+| `/session/start` | Pick a workout or start empty |
+| `/session/active` | Active session logging |
+| `/weight` | Log weight + chart + list |
+| `/history` | Tabs: Sessions · Exercises · Weight (→ `/weight`) |
+| `/history/sessions/:id` | Session detail (edit) |
+| `/history/exercises/:id` | Exercise progress chart + all sets |
+| `/library/exercises`, `/library/exercises/:id` | Exercise list / edit |
+| `/library/workouts`, `/library/workouts/:id` | Workout list / edit |
+| `/settings` | Export / import, about |
+
+## Implementation plan
+
+Each milestone ends with something usable and is tested before moving on.
+
+1. **Scaffold.** Vite + React + TS, ESLint/Prettier, Vitest, React Router, vite-plugin-pwa, design tokens and base layout, placeholder routes. Deploy a "hello" build to confirm PWA install on the phone.
+2. **Domain + data layer.** Dexie schema and repos; pure domain functions (`dates`, `movingAverage`, `records`, `quotes`, `prefill`) with unit tests.
+3. **Library.** Exercise CRUD (types, archive). Workout editor (add/reorder exercises, sets and rep range or target time).
+4. **Session logging.** Start from a workout or empty, then log sets with prefill, the previous-performance panel, PR highlight, add/remove/reorder exercises, notes, autosave/resume and finish.
+5. **Weight.** Log/edit/delete, SVG line chart with the Daily / 7-day average toggle and range selector.
+6. **History.** Session list and detail (edit/delete); exercise history and progress chart (reuses `LineChart`).
+7. **Home page.** Quote of the day (curated list of ~100 quotes with verified attributions), this-week dots, latest PR, actions, and Continue workout. Visual polish pass.
+8. **Data safety & PWA polish.** Persistent storage request, export/import with validation, offline check, icons and splash, iOS install guidance.
+
+## Open questions
+- Hosting target: GitHub Pages, Netlify or Vercel? Only matters at milestone 1's deploy step.
+- Visual direction for the front page: e.g. calm/light with lots of whitespace, or dark with a single accent color? A quick mockup can settle this before milestone 7.
