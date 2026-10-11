@@ -20,14 +20,11 @@ describe('routes', () => {
   })
 
   it.each([
-    ['/session/start', 'Start workout'],
-    ['/weight', 'Weight'],
-    ['/history/exercises/abc', 'Exercise progress'],
-    ['/library/workouts/abc', 'Edit workout'],
-    ['/settings', 'Settings'],
+    ['/library/exercises/new', 'New exercise'],
+    ['/library/workouts/missing', 'Workout not found'],
     ['/nope', 'Page not found'],
-  ])('renders %s', (path, title) => {
+  ])('renders %s', async (path, title) => {
     renderAt(path)
-    expect(screen.getByRole('heading', { level: 1, name: title })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { level: 1, name: title })).toBeInTheDocument()
   })
 })

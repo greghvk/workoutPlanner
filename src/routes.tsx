@@ -1,5 +1,9 @@
 import type { RouteObject } from 'react-router'
 import { HomePage } from './features/home/HomePage'
+import { ExerciseEditPage } from './features/library/ExerciseEditPage'
+import { ExerciseListPage } from './features/library/ExerciseListPage'
+import { WorkoutEditPage } from './features/library/WorkoutEditPage'
+import { WorkoutListPage } from './features/library/WorkoutListPage'
 import { AppShell } from './ui/components/AppShell'
 import { PlaceholderPage } from './ui/components/PlaceholderPage'
 
@@ -20,16 +24,10 @@ export const routes: RouteObject[] = [
         path: '/history/exercises/:id',
         element: <PlaceholderPage title="Exercise progress" backTo="/history" />,
       },
-      { path: '/library/exercises', element: <PlaceholderPage title="Exercises" /> },
-      {
-        path: '/library/exercises/:id',
-        element: <PlaceholderPage title="Edit exercise" backTo="/library/exercises" />,
-      },
-      { path: '/library/workouts', element: <PlaceholderPage title="Workouts" /> },
-      {
-        path: '/library/workouts/:id',
-        element: <PlaceholderPage title="Edit workout" backTo="/library/workouts" />,
-      },
+      { path: '/library/exercises', element: <ExerciseListPage /> },
+      { path: '/library/exercises/:id', element: <ExerciseEditPage /> },
+      { path: '/library/workouts', element: <WorkoutListPage /> },
+      { path: '/library/workouts/:id', element: <WorkoutEditPage /> },
       { path: '/settings', element: <PlaceholderPage title="Settings" /> },
       { path: '*', element: <PlaceholderPage title="Page not found" /> },
     ],
