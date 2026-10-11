@@ -5,10 +5,11 @@ Single user, installable web app (PWA), local-first, works offline. All weights 
 
 ## 1. Front page
 
-- Minimalist and aesthetic; its purpose is to make the user feel good.
+- Its purpose is to make the user feel good. Visual style: **"Destruction"**, after the gym-meme "bro split" posters: near-black, blood red, bone white, heavy condensed capitals, brush-script day names, grain and torn edges. Dark only.
 - **Quote of the day**: a different inspirational quote each day, e.g.
   _"Practice like you've never won, play like you've never lost." — Michael Jordan_.
-  Quotes cycle when the list runs out.
+  Every quote keeps its real wording and attribution and gets a deadpan bro-split punchline underneath
+  (e.g. _"Train like you've never trained right. Today: LEFT."_). Quotes cycle when the list runs out.
 - **This week**: 7 dots (Mon–Sun), filled for each day a workout was logged. No streak counter — nothing punishes a missed day.
 - **Latest personal record**, e.g. "New PR: Bench Press 80 kg × 6 · 3 days ago" (hidden if none yet).
 - One-tap actions:

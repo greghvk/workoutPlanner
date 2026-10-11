@@ -1,7 +1,7 @@
 import { defineConfig, minimal2023Preset } from '@vite-pwa/assets-generator/config'
 
 // Regenerate icons from public/icon.svg with `npm run icons`.
-const background = { resizeOptions: { background: '#1f2a24' } }
+const background = { resizeOptions: { background: '#0b0909' } }
 
 export default defineConfig({
   preset: {

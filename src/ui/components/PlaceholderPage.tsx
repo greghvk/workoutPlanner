@@ -10,7 +10,9 @@ export function PlaceholderPage({ title, backTo }: Props) {
   return (
     <>
       <PageHeader title={title} backTo={backTo} />
-      <p style={{ color: 'var(--color-text-muted)' }}>Coming soon.</p>
+      <p style={{ color: 'var(--color-text-muted)' }}>
+        Under construction. Come back after leg day.
+      </p>
     </>
   )
 }
