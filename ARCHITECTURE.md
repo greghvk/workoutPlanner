@@ -56,12 +56,14 @@ WeightEntry { date: LocalDate /* primary key */; weightKg: number; updatedAt: nu
 Meta { key: string; value: unknown }               // schemaVersion, etc.
 ```
 
-Indexes: `SetEntry[exerciseId+createdAt]` (previous performance, progress), `SetEntry.sessionId`, `Session.startedAt`, `Session.date`, `WeightEntry.date`.
+Indexes: `SetEntry.sessionId`, `SetEntry.exerciseId`, `Session.startedAt`, `Session.date`, `Session.workoutId`, `WeightEntry.date`. An exercise's history is ordered by its sessions' `startedAt` rather than by when sets were entered, so sets back-filled into an old session stay in the right place.
 
 **Design decisions**
 
 - **PRs are derived, not stored.** They're computed from sets; with one user's data this is cheap and can never go stale after edits or deletes. Cache in memory if needed.
-- **Every set is written on entry**, which gives autosave and resume for free. The active session is the one with no `endedAt`.
+- **Every set is written on entry**, which gives autosave and resume for free. The active session is the one with no `endedAt`. Only complete, validated sets are stored; the form holds a set until it is logged.
+- **Finishing a session with no sets discards it** instead of saving an empty workout.
+- **Personal records** compare each set with everything logged before it, including earlier sets in the same session. Nothing in an exercise's first session counts, since there is nothing to beat yet.
 - **Archive, never hard-delete**, exercises and workouts referenced by history.
 - **Dates are local `YYYY-MM-DD` strings** for anything day-based, so time zones don't shift a weigh-in to the wrong day.
 - **Future metrics** (sleep, steps…) can be added as new tables. An optional generic `MetricEntry { metric, date, value }` comes later if needed.
@@ -71,6 +73,7 @@ Indexes: `SetEntry[exerciseId+createdAt]` (previous performance, progress), `Set
 ```
 src/
   domain/            pure TS, no React/DB — fully unit tested
+    model.ts         record types shared with the data layer
     dates.ts         local-date helpers, week range
     movingAverage.ts trailing 7-calendar-day average
     records.ts       e1RM, PR detection, latest PR
@@ -78,7 +81,9 @@ src/
     prefill.ts       suggest set values from last session
   data/
     db.ts            Dexie schema + versions/migrations
-    repos/           exercises, workouts, sessions, sets, weight
+    errors.ts        ValidationError (message safe to show the user), NotFoundError
+    validate.ts      shared input checks (names, whole numbers, kilograms)
+    repos/           exercises, workouts, sessions, sets, weights
     backup.ts        export/import JSON (validated, versioned)
   ui/
     components/      Button, Card, LineChart, Stepper, Sheet, ...
@@ -113,8 +118,8 @@ src/
 
 Each milestone ends with something usable and is tested before moving on.
 
-1. **Scaffold.** Vite + React + TS, oxlint/Prettier, Vitest, React Router, vite-plugin-pwa, design tokens and base layout, placeholder routes. Deploy a "hello" build to confirm PWA install on the phone.
-2. **Domain + data layer.** Dexie schema and repos; pure domain functions (`dates`, `movingAverage`, `records`, `quotes`, `prefill`) with unit tests.
+1. ✅ **Scaffold.** Vite + React + TS, oxlint/Prettier, Vitest, React Router, vite-plugin-pwa, design tokens and base layout, placeholder routes. Deploy a "hello" build to confirm PWA install on the phone.
+2. ✅ **Domain + data layer.** Dexie schema and repos; pure domain functions (`dates`, `movingAverage`, `records`, `quotes`, `prefill`) with unit tests.
 3. **Library.** Exercise CRUD (types, archive). Workout editor (add/reorder exercises, sets and rep range or target time).
 4. **Session logging.** Start from a workout or empty, then log sets with prefill, the previous-performance panel, PR highlight, add/remove/reorder exercises, notes, autosave/resume and finish.
 5. **Weight.** Log/edit/delete, SVG line chart with the Daily / 7-day average toggle and range selector.

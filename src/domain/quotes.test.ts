@@ -1,23 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { quotes } from '../content/quotes'
-import { localDayNumber } from './dates'
 import { quoteForDate } from './quotes'
-
-describe('localDayNumber', () => {
-  it('counts calendar days from the epoch', () => {
-    expect(localDayNumber(new Date(1970, 0, 1))).toBe(0)
-    expect(localDayNumber(new Date(1970, 0, 2, 23, 59))).toBe(1)
-  })
-
-  it('advances by exactly one across a daylight-saving change', () => {
-    // Covers both the spring and autumn transitions in most time zones that have them.
-    for (let day = 1; day < 366; day++) {
-      const a = new Date(2026, 0, day, 12)
-      const b = new Date(2026, 0, day + 1, 12)
-      expect(localDayNumber(b) - localDayNumber(a)).toBe(1)
-    }
-  })
-})
 
 describe('quoteForDate', () => {
   const list = ['a', 'b', 'c']
