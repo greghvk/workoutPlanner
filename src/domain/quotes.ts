@@ -5,7 +5,7 @@ export type Quote = {
   author: string
   /** Book, film or speech the quote comes from, when known. */
   source?: string
-  /** The bro-split punchline shown under the quote. */
+  /** The deadpan gym punchline shown under the quote. */
   twist: string
 }
 
