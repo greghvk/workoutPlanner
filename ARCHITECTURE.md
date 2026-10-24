@@ -81,7 +81,7 @@ src/
     movingAverage.ts trailing 7-calendar-day average
     records.ts       e1RM, PR detection, latest PR
     quotes.ts        quote-of-the-day selection (day index % length)
-    prefill.ts       suggest set values from last session
+    prefill.ts       suggest set values: the set just logged, else last session's first
   data/
     db.ts            Dexie schema + versions/migrations
     errors.ts        ValidationError (message safe to show the user), NotFoundError

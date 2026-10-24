@@ -8,14 +8,24 @@ const last = [
 ]
 
 describe('suggestNextSet', () => {
-  it('matches the set in the same position last time', () => {
+  it('starts from last time’s first set', () => {
     expect(suggestNextSet(last, [])).toEqual({ weightKg: 60, reps: 10 })
-    expect(suggestNextSet(last, [{ weightKg: 62.5, reps: 10 }])).toEqual({ weightKg: 70, reps: 8 })
   })
 
-  it('repeats the latest set once past last time’s sets', () => {
+  it('then repeats the set just logged, not last time’s set in that position', () => {
+    expect(suggestNextSet(last, [{ weightKg: 62.5, reps: 10 }])).toEqual({
+      weightKg: 62.5,
+      reps: 10,
+    })
     const current = [...last, { weightKg: 82.5, reps: 5 }]
     expect(suggestNextSet(last, current)).toEqual({ weightKg: 82.5, reps: 5 })
+  })
+
+  it('prefers the set just logged over the workout target', () => {
+    expect(suggestNextSet([], [{ weightKg: 40, reps: 6 }], { repMin: 8 })).toEqual({
+      weightKg: 40,
+      reps: 6,
+    })
   })
 
   it('repeats the latest set when there is no history', () => {

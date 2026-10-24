@@ -21,7 +21,7 @@ export function SetFields({
         <Stepper
           label="Weight (kg)"
           value={draft.weightKg}
-          step={2.5}
+          step={1}
           decimal
           onChange={(weightKg) => set({ weightKg })}
         />
@@ -39,7 +39,7 @@ export function SetFields({
         <Stepper
           label="Added (kg)"
           value={draft.weightKg}
-          step={2.5}
+          step={1}
           decimal
           onChange={(weightKg) => set({ weightKg })}
         />

@@ -6,6 +6,7 @@ import {
   type TextareaHTMLAttributes,
 } from 'react'
 import { formatKg, parseNumber } from '../format'
+import { stepValue } from '../stepValue'
 import styles from './Field.module.css'
 
 type FieldProps = { label: string; hint?: ReactNode }
@@ -65,7 +66,8 @@ export function SelectField({
 }
 
 /**
- * A number input flanked by − and + buttons, for thumbs in a gym.
+ * A number input flanked by − and + buttons, for thumbs in a gym. The buttons snap to the next
+ * multiple of `step`, so a typed 35.5 with step 1 goes to 36 or 35.
  * `value` is the raw text so partially typed numbers ("82,") survive re-renders.
  */
 export function Stepper({
@@ -87,7 +89,7 @@ export function Stepper({
   const nudge = (direction: 1 | -1) => {
     const current = parseNumber(value)
     const base = current === undefined || Number.isNaN(current) ? 0 : current
-    const next = Math.max(min, Math.round((base + direction * step) * 100) / 100)
+    const next = stepValue(base, step, direction, min)
     onChange(decimal ? formatKg(next) : String(Math.round(next)))
   }
   return (

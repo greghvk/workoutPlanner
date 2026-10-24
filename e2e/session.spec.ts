@@ -32,12 +32,19 @@ test('log, edit and delete sets, then finish', async ({ page }) => {
   const sets = bench.getByRole('list', { name: 'Bench Press sets' })
   await expect(sets.getByRole('button')).toHaveText(['160 kg × 8'])
 
-  // The next set repeats the one just logged; the + button adds 2.5 kg.
+  // The next set repeats the one just logged; + and − snap to the next whole kg.
   await expect(bench.getByLabel('Weight (kg)', { exact: true })).toHaveValue('60')
   await bench.getByRole('button', { name: 'Increase weight (kg)' }).click()
+  await expect(bench.getByLabel('Weight (kg)', { exact: true })).toHaveValue('61')
+  await fill(bench, 'Weight (kg)', '62.5')
+  await bench.getByRole('button', { name: 'Increase weight (kg)' }).click()
+  await expect(bench.getByLabel('Weight (kg)', { exact: true })).toHaveValue('63')
+  await fill(bench, 'Weight (kg)', '62.5')
+  await bench.getByRole('button', { name: 'Decrease weight (kg)' }).click()
+  await expect(bench.getByLabel('Weight (kg)', { exact: true })).toHaveValue('62')
   await bench.getByRole('button', { name: 'Log set' }).click()
   await bench.getByRole('button', { name: 'Log set' }).click()
-  await expect(sets.getByRole('button')).toHaveText(['160 kg × 8', '262.5 kg × 8', '362.5 kg × 8'])
+  await expect(sets.getByRole('button')).toHaveText(['160 kg × 8', '262 kg × 8', '362 kg × 8'])
 
   // Edit the second set, delete the third.
   await sets.getByRole('button', { name: /Set 2/ }).click()
@@ -47,7 +54,7 @@ test('log, edit and delete sets, then finish', async ({ page }) => {
   await sets.getByRole('button', { name: /Set 3/ }).click()
   await editor.getByRole('button', { name: 'Delete' }).click()
   await editor.getByRole('button', { name: 'Sure?' }).click()
-  await expect(sets.getByRole('button')).toHaveText(['160 kg × 8', '262.5 kg × 7'])
+  await expect(sets.getByRole('button')).toHaveText(['160 kg × 8', '262 kg × 7'])
 
   const plank = page.getByRole('region', { name: 'Plank' })
   await expect(plank.getByLabel('Seconds', { exact: true })).toHaveValue('60')
@@ -84,11 +91,13 @@ test('shows last time, prefills from it and flags personal records', async ({ pa
   await bench.getByRole('button', { name: 'Increase weight (kg)' }).click()
   await bench.getByRole('button', { name: 'Log set' }).click()
   const sets = bench.getByRole('list', { name: 'Bench Press sets' })
-  await expect(sets.getByRole('button', { name: /82.5 kg × 6, personal record/ })).toBeVisible()
-  // Second position prefills from last time's second set; repeating it is not a PR.
-  await expect(bench.getByLabel('Weight (kg)', { exact: true })).toHaveValue('70')
+  await expect(sets.getByRole('button', { name: /81 kg × 6, personal record/ })).toBeVisible()
+  // Later sets repeat the set just logged, not last time's set in that position.
+  await expect(bench.getByLabel('Weight (kg)', { exact: true })).toHaveValue('81')
+  await expect(bench.getByLabel('Reps', { exact: true })).toHaveValue('6')
+  // Matching a record is not a new one.
   await bench.getByRole('button', { name: 'Log set' }).click()
-  await expect(sets.getByText('PR', { exact: true })).toHaveCount(1)
+  await expect(sets.getByRole('button')).toHaveText(['181 kg × 6PR', '281 kg × 6'])
 })
 
 test('a workout in progress survives a reload and is resumed from the start page', async ({
@@ -221,4 +230,25 @@ test('notes on single sets: add while logging, edit later, see them next time', 
   await page.goto('/history?tab=exercises')
   await page.getByRole('link', { name: /Bench Press/ }).click()
   await expect(page.getByLabel('Set notes')).toContainText('Left shoulder twinge')
+})
+
+test('set inputs are wide enough to show a whole weight', async ({ page }) => {
+  await createExercise(page, 'Bench Press', 'Weight × reps')
+  await createExercise(page, 'Dips', 'Bodyweight × reps')
+  await createWorkout(page, 'Push Day', ['Bench Press', 'Dips'])
+  await page.goto('/session/start')
+  await page.getByRole('button', { name: /Push Day/ }).click()
+  const bench = page.getByRole('region', { name: 'Bench Press' })
+  await fill(bench, 'Weight (kg)', '137.25')
+  await fill(bench, 'Reps', '100')
+  await fill(page.getByRole('region', { name: 'Dips' }), 'Added (kg)', '137.25')
+
+  const clipped = await page
+    .locator('input[inputmode]')
+    .evaluateAll((inputs) =>
+      inputs
+        .filter((input) => input.scrollWidth > input.clientWidth)
+        .map((input) => (input as HTMLInputElement).value),
+    )
+  expect(clipped).toEqual([])
 })

@@ -70,6 +70,7 @@ select.control {
 
 .stepper input {
   min-width: 0;
+  padding: 0;
   border: 0;
   background: transparent;
   text-align: center;

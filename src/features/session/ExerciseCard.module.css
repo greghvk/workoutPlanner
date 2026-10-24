@@ -157,9 +157,14 @@
 }
 
 .inputs {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: var(--space-3);
+}
+
+/* Side by side only while each box can show a full weight like "137.25"; stacked otherwise. */
+.inputs > * {
+  flex: 1 1 calc(2 * var(--tap-target) + 4.5rem);
 }
 
 .addNote {

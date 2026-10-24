@@ -50,7 +50,9 @@ Single user, installable web app (PWA), local-first, works offline. All weights 
 - **Set notes**: any set can carry a short optional note (e.g. "paused reps"), added while logging (behind a "+ Note" button) or when editing the set later. Notes aren't prefilled into the next set. They show under the set, next to last time's sets in previous performance, and in the exercise's history.
 - **Time since last set**: while a workout is in progress, a clock next to the elapsed time counts up from the most recently logged set, to pace rest. It only counts up: no countdown, sound or notification.
 - **Previous performance**: while logging an exercise, show its sets from recent previous sessions, so progress is visible.
-- **Prefill**: new sets are pre-filled with the matching set from last time.
+- **Prefill**: the first set of an exercise is pre-filled from the first set last time (or the workout's target); every later set repeats the set just logged.
+- Set inputs always show the whole value (e.g. 137.25): they sit side by side only when there's room, and stack otherwise.
+- **+ / − buttons** snap to the next whole step: 1 kg for set weights (35.5 → 36 or 35), 0.1 kg for body weight.
 - **PR flag**: a set that sets a personal record is highlighted when logged.
 - Session **notes** (free text).
 - **Autosave**: every change is saved immediately. If the app closes mid-session, it resumes where it left off. One active session at a time.
