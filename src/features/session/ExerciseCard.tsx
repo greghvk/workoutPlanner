@@ -1,6 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useState } from 'react'
-import { addSet, deleteSet, exerciseHistory, updateSet } from '../../data/repos/sets'
+import { addSet, deleteSet, exerciseHistory, updateSet, type SetInput } from '../../data/repos/sets'
 import { suggestNextSet } from '../../domain/prefill'
 import { findPersonalRecords } from '../../domain/records'
 import type { Exercise, Session, SetEntry, SetValues, WorkoutItem } from '../../domain/model'
@@ -10,7 +10,8 @@ import { formatDay, formatDuration, formatSet } from '../../ui/format'
 import { useAction } from '../../ui/hooks/useAction'
 import styles from './ExerciseCard.module.css'
 import { fromDraft, toDraft } from './setDraft'
-import { SetFields } from './SetFields'
+import { SetFields, SetNoteField } from './SetFields'
+import { SetNotes } from './SetNotes'
 
 /** Target in the poster's style: "3 sets | 8–12 reps", "3 sets | 1:00". */
 function targetText(exercise: Exercise, target: WorkoutItem | undefined): string | undefined {
@@ -108,9 +109,10 @@ export function ExerciseCard({
           {previous.map(({ session: s, sets: prevSets }) => (
             <div key={s.id} className={styles.previousRow}>
               <span className={styles.previousDate}>{formatDay(s.date)}</span>
-              <span className={styles.previousSets}>
+              <div className={styles.previousSets}>
                 {prevSets.map((set) => formatSet(exercise.type, set)).join(', ')}
-              </span>
+                <SetNotes sets={prevSets} />
+              </div>
             </div>
           ))}
         </div>
@@ -129,11 +131,12 @@ export function ExerciseCard({
                   type="button"
                   className={styles.setRow}
                   onClick={() => setEditingId(set.id)}
-                  aria-label={`Set ${index + 1}: ${formatSet(exercise.type, set)}${prIds.has(set.id) ? ', personal record' : ''}. Tap to edit.`}
+                  aria-label={`Set ${index + 1}: ${formatSet(exercise.type, set)}${prIds.has(set.id) ? ', personal record' : ''}${set.note ? `. Note: ${set.note}` : ''}. Tap to edit.`}
                 >
                   <span className={styles.setNumber}>{index + 1}</span>
                   <span className={styles.setValue}>{formatSet(exercise.type, set)}</span>
                   {prIds.has(set.id) && <span className={styles.pr}>PR</span>}
+                  {set.note && <span className={styles.setNote}>{set.note}</span>}
                 </button>
               </li>
             ),
@@ -147,7 +150,7 @@ export function ExerciseCard({
           key={previous[0]?.session.id ?? 'none'}
           exercise={exercise}
           initial={suggestNextSet(previous[0]?.sets ?? [], sets, target)}
-          onLog={(values) => addSet(session.id, exercise.id, values)}
+          onLog={(input) => addSet(session.id, exercise.id, input)}
           nextAfter={(logged) => suggestNextSet(previous[0]?.sets ?? [], [...sets, logged], target)}
         />
       )}
@@ -169,21 +172,32 @@ function NextSet({
 }: {
   exercise: Exercise
   initial: SetValues
-  onLog: (values: SetValues) => Promise<SetEntry>
+  onLog: (input: SetInput) => Promise<SetEntry>
   nextAfter: (logged: SetEntry) => SetValues
 }) {
   const [draft, setDraft] = useState(() => toDraft(initial))
+  // Counts logged sets, so the note field collapses again for the next set.
+  const [loggedCount, setLoggedCount] = useState(0)
   const { run, error, pending } = useAction()
 
   async function log() {
     const logged = await run(() => onLog(fromDraft(draft)))
-    if (logged) setDraft(toDraft(nextAfter(logged)))
+    if (logged) {
+      setDraft(toDraft(nextAfter(logged)))
+      setLoggedCount((n) => n + 1)
+    }
   }
 
   return (
     // Disabled while saving, so typing can't race the reset to the next suggestion.
     <fieldset className={styles.editor} disabled={pending}>
       <SetFields type={exercise.type} draft={draft} onChange={setDraft} />
+      <SetNoteField
+        key={loggedCount}
+        collapsible
+        value={draft.note}
+        onChange={(note) => setDraft({ ...draft, note })}
+      />
       <ErrorText>{error}</ErrorText>
       <Button variant="primary" block onClick={log}>
         Log set
@@ -206,6 +220,7 @@ function SetEditor({
   return (
     <fieldset className={styles.editor} aria-label="Edit set" disabled={pending}>
       <SetFields type={exercise.type} draft={draft} onChange={setDraft} />
+      <SetNoteField value={draft.note} onChange={(note) => setDraft({ ...draft, note })} />
       <ErrorText>{error}</ErrorText>
       <div className={styles.actions}>
         <Button

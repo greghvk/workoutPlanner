@@ -1,6 +1,7 @@
 .meta {
   display: flex;
-  gap: var(--space-3);
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
   margin-top: calc(-1 * var(--space-6));
   margin-bottom: var(--space-6);
   font-family: var(--font-display);

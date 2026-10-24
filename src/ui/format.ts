@@ -22,6 +22,12 @@ export function formatDuration(totalSec: number): string {
   return `${h > 0 ? `${h}:` : ''}${mm}:${String(s).padStart(2, '0')}`
 }
 
+/** A ticking clock: 7 → "0:07", 102 → "1:42", 3725 → "1:02:05" */
+export function formatClock(totalSec: number): string {
+  const sec = Math.max(0, Math.floor(totalSec))
+  return sec < 60 ? `0:${String(sec).padStart(2, '0')}` : formatDuration(sec)
+}
+
 export function formatSet(type: ExerciseType, set: SetValues): string {
   switch (type) {
     case 'weight_reps':

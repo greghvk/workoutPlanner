@@ -3,7 +3,14 @@ import type { ExerciseType } from '../../domain/model'
 import { resetDatabase } from '../testing'
 import { createExercise } from './exercises'
 import { addExerciseToSession, finishSession, startSession } from './sessions'
-import { addSet, deleteSet, exerciseHistory, previousPerformance, updateSet } from './sets'
+import {
+  addSet,
+  deleteSet,
+  exerciseHistory,
+  lastSetLoggedAt,
+  previousPerformance,
+  updateSet,
+} from './sets'
 
 beforeEach(resetDatabase)
 afterEach(() => {
@@ -67,6 +74,38 @@ describe('sets', () => {
     expect(updated).toMatchObject({ id: set.id, order: 1, reps: 6, weightKg: 52.5 })
     await deleteSet(set.id)
     expect(await exerciseHistory(exercise.id)).toEqual([])
+  })
+
+  it('keeps a trimmed note on a set, and edits or clears it', async () => {
+    const { exercise, session } = await sessionWith('weight_reps')
+    const plain = await addSet(session.id, exercise.id, { reps: 5, weightKg: 50, note: '   ' })
+    expect(plain).not.toHaveProperty('note')
+    const set = await addSet(session.id, exercise.id, { reps: 5, weightKg: 50, note: ' paused ' })
+    expect(set.note).toBe('paused')
+
+    expect((await updateSet(set.id, { reps: 5, weightKg: 50, note: 'grindy' })).note).toBe('grindy')
+    // Editing the values without a note clears it, since the editor always sends the full set.
+    const cleared = await updateSet(set.id, { reps: 6, weightKg: 50 })
+    expect(cleared).not.toHaveProperty('note')
+    expect(cleared.reps).toBe(6)
+  })
+
+  it('knows when the latest remaining set was logged', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(1_000_000)
+    const { exercise, session } = await sessionWith('time')
+    expect(await lastSetLoggedAt(session.id)).toBeUndefined()
+    await addSet(session.id, exercise.id, { durationSec: 30 })
+    vi.setSystemTime(1_090_000)
+    const second = await addSet(session.id, exercise.id, { durationSec: 30 })
+    expect(await lastSetLoggedAt(session.id)).toBe(1_090_000)
+
+    // Editing doesn't restart the clock; deleting the latest set falls back to the one before.
+    vi.setSystemTime(1_200_000)
+    await updateSet(second.id, { durationSec: 40 })
+    expect(await lastSetLoggedAt(session.id)).toBe(1_090_000)
+    await deleteSet(second.id)
+    expect(await lastSetLoggedAt(session.id)).toBe(1_000_000)
   })
 })
 

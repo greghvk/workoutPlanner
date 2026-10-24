@@ -9,6 +9,7 @@ import { EmptyState, SectionTitle } from '../../ui/components/List'
 import { PageHeader } from '../../ui/components/PageHeader'
 import { Stack } from '../../ui/components/Stack'
 import { BEST_LABELS, formatBest, formatDay, formatSet } from '../../ui/format'
+import { SetNotes } from '../session/SetNotes'
 import styles from './HistoryPage.module.css'
 
 export function ExerciseHistoryPage() {
@@ -89,6 +90,7 @@ export function ExerciseHistoryPage() {
                       </span>
                     ))}
                   </div>
+                  <SetNotes sets={sets} />
                 </div>
               ))}
             </Stack>

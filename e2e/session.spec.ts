@@ -159,3 +159,66 @@ test('finishing with nothing logged discards the workout', async ({ page }) => {
   await page.goto('/session/active')
   await expect(page.getByText('No workout in progress.')).toBeVisible()
 })
+
+test('counts up from the last logged set', async ({ page }) => {
+  await page.clock.install()
+  await setUp(page)
+  await startPushDay(page)
+  const meta = page.getByText('In progress').locator('..')
+  await expect(meta).not.toContainText('Last set')
+
+  const plank = page.getByRole('region', { name: 'Plank' })
+  await plank.getByRole('button', { name: 'Log set' }).click()
+  await expect(meta).toContainText(/Last set\s*0:0\d/)
+  await page.clock.fastForward('01:30')
+  await expect(meta).toContainText(/Last set\s*1:3\d/)
+
+  // Logging another set restarts it; it is still there after a reload.
+  await plank.getByRole('button', { name: 'Log set' }).click()
+  await expect(meta).toContainText(/Last set\s*0:0\d/)
+  await page.reload()
+  await expect(meta).toContainText(/Last set\s*0:0\d/)
+})
+
+test('notes on single sets: add while logging, edit later, see them next time', async ({
+  page,
+}) => {
+  await setUp(page)
+  await startPushDay(page)
+  const bench = page.getByRole('region', { name: 'Bench Press' })
+  const sets = bench.getByRole('list', { name: 'Bench Press sets' })
+
+  await fill(bench, 'Weight (kg)', '60')
+  await bench.getByRole('button', { name: '+ Note' }).click()
+  await bench.getByLabel('Note', { exact: true }).fill('Paused reps')
+  await bench.getByRole('button', { name: 'Log set' }).click()
+  await expect(sets.getByRole('button')).toHaveText(['160 kg × 8Paused reps'])
+  // The note doesn't carry over: the next set starts without one.
+  await expect(bench.getByLabel('Note', { exact: true })).toHaveCount(0)
+  await bench.getByRole('button', { name: 'Log set' }).click()
+  await expect(sets.getByRole('button')).toHaveText(['160 kg × 8Paused reps', '260 kg × 8'])
+
+  // Add a note to the second set by editing it.
+  await sets.getByRole('button', { name: /Set 2/ }).click()
+  const editor = bench.getByLabel('Edit set')
+  await editor.getByLabel('Note', { exact: true }).fill('Left shoulder twinge')
+  await editor.getByRole('button', { name: 'Save' }).click()
+  await expect(
+    sets.getByRole('button', { name: /Set 2.*Note: Left shoulder twinge/ }),
+  ).toBeVisible()
+
+  await page.getByRole('button', { name: 'Finish workout' }).click()
+  await expect(page).toHaveURL(/\/history\/sessions\//)
+  await expect(sets.getByRole('button', { name: /Set 1.*Note: Paused reps/ })).toBeVisible()
+
+  // Next time, last session's notes are shown with its sets.
+  await startPushDay(page)
+  await expect(bench.getByLabel('Set notes')).toHaveText([
+    'Set 1 Paused repsSet 2 Left shoulder twinge',
+  ])
+
+  // And on the exercise's history page.
+  await page.goto('/history?tab=exercises')
+  await page.getByRole('link', { name: /Bench Press/ }).click()
+  await expect(page.getByLabel('Set notes')).toContainText('Left shoulder twinge')
+})

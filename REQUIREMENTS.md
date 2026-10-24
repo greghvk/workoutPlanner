@@ -47,6 +47,8 @@ Single user, installable web app (PWA), local-first, works offline. All weights 
 - Start a session from a workout, or an empty session.
 - Add, remove and reorder exercises during the session; it doesn't have to match the template.
 - Log sets per exercise (reps + kg, or seconds).
+- **Set notes**: any set can carry a short optional note (e.g. "paused reps"), added while logging (behind a "+ Note" button) or when editing the set later. Notes aren't prefilled into the next set. They show under the set, next to last time's sets in previous performance, and in the exercise's history.
+- **Time since last set**: while a workout is in progress, a clock next to the elapsed time counts up from the most recently logged set, to pace rest. It only counts up: no countdown, sound or notification.
 - **Previous performance**: while logging an exercise, show its sets from recent previous sessions, so progress is visible.
 - **Prefill**: new sets are pre-filled with the matching set from last time.
 - **PR flag**: a set that sets a personal record is highlighted when logged.
@@ -73,5 +75,5 @@ Single user, installable web app (PWA), local-first, works offline. All weights 
 
 ## Out of scope for v1
 
-Rest timer, notes on individual sets, goal weight, cardio/distance, nutrition, sleep, Apple Health import, multiple users, multi-device sync, lb units.
+Rest countdown or alerts, goal weight, cardio/distance, nutrition, sleep, Apple Health import, multiple users, multi-device sync, lb units.
 The data model should leave room to add more health metrics later.

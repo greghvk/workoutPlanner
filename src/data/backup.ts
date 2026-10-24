@@ -122,6 +122,7 @@ const SHAPES = {
     reps: optional(isNumber),
     weightKg: optional(isNumber),
     durationSec: optional(isNumber),
+    note: optional((v) => typeof v === 'string'),
     createdAt: isNumber,
     updatedAt: isNumber,
   },

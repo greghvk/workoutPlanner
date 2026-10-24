@@ -48,6 +48,7 @@ SetEntry {
   id: ID; sessionId: ID; exerciseId: ID; order: number;
   reps?: number; weightKg?: number;               // weightKg = added weight for bodyweight
   durationSec?: number;
+  note?: string;                                  // optional, trimmed; not indexed
   createdAt: number; updatedAt: number;
 }
 
@@ -64,6 +65,8 @@ Indexes: `SetEntry.sessionId`, `SetEntry.exerciseId`, `Session.startedAt`, `Sess
 - **Every set is written on entry**, which gives autosave and resume for free. The active session is the one with no `endedAt`. Only complete, validated sets are stored; the form holds a set until it is logged.
 - **Finishing a session with no sets discards it** instead of saving an empty workout.
 - **Personal records** compare each set with everything logged before it, including earlier sets in the same session. Nothing in an exercise's first session counts, since there is nothing to beat yet.
+- **Time since last set is derived** from the latest `SetEntry.createdAt` in the active session, so editing a set doesn't restart it and deleting the latest set falls back to the one before. Nothing extra is stored.
+- **Set notes are an optional, unindexed field**, so adding them needed no Dexie version bump; backups without notes still import.
 - **Archive, never hard-delete**, exercises and workouts referenced by history.
 - **Dates are local `YYYY-MM-DD` strings** for anything day-based, so time zones don't shift a weigh-in to the wrong day.
 - **Future metrics** (sleep, steps…) can be added as new tables. An optional generic `MetricEntry { metric, date, value }` comes later if needed.

@@ -12,6 +12,7 @@ import { useNow } from '../../ui/hooks/useNow'
 import styles from './ActiveSessionPage.module.css'
 import { SessionExercises } from './SessionExercises'
 import { SessionNotes } from './SessionNotes'
+import { SinceLastSet } from './SinceLastSet'
 
 export function ActiveSessionPage() {
   const navigate = useNavigate()
@@ -52,6 +53,7 @@ export function ActiveSessionPage() {
       <p className={styles.meta}>
         <span>In progress</span>
         <span className={styles.clock}>{formatElapsed(session.startedAt, now)}</span>
+        <SinceLastSet sessionId={session.id} />
       </p>
       <Stack>
         <SessionExercises session={session} />

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
+  formatClock,
   formatDay,
   formatDuration,
   formatElapsed,
@@ -20,6 +21,13 @@ describe('format', () => {
     expect(formatDuration(45)).toBe('45s')
     expect(formatDuration(90)).toBe('1:30')
     expect(formatDuration(3725)).toBe('1:02:05')
+  })
+
+  it('formats a ticking clock', () => {
+    expect(formatClock(7)).toBe('0:07')
+    expect(formatClock(102.9)).toBe('1:42')
+    expect(formatClock(3725)).toBe('1:02:05')
+    expect(formatClock(-3)).toBe('0:00')
   })
 
   it('formats sets by exercise type', () => {

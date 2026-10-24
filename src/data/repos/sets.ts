@@ -1,8 +1,17 @@
 import type { Exercise, ID, SetEntry, SetValues } from '../../domain/model'
 import { db } from '../db'
 import { requireFound, ValidationError } from '../errors'
-import { kilograms, wholeNumber } from '../validate'
+import { cleanNotes, kilograms, wholeNumber } from '../validate'
 import type { SessionWithSets } from './sessions'
+
+/** What the user enters for a set: its measured values plus an optional note. */
+export type SetInput = SetValues & { note?: string }
+
+/** The validated values the exercise type uses, plus the trimmed note if there is one. */
+function cleanInput(exercise: Exercise, input: SetInput): SetInput {
+  const note = cleanNotes(input.note)
+  return note ? { ...cleanValues(exercise, input), note } : cleanValues(exercise, input)
+}
 
 /** Keeps only the fields the exercise type uses, validated. */
 function cleanValues(exercise: Exercise, values: SetValues): SetValues {
@@ -28,7 +37,7 @@ function cleanValues(exercise: Exercise, values: SetValues): SetValues {
 }
 
 /** Logs a set at the end of the exercise's sets in this session. */
-export async function addSet(sessionId: ID, exerciseId: ID, values: SetValues): Promise<SetEntry> {
+export async function addSet(sessionId: ID, exerciseId: ID, input: SetInput): Promise<SetEntry> {
   return db.transaction('rw', db.sessions, db.sets, db.exercises, async () => {
     const session = requireFound(await db.sessions.get(sessionId), 'Workout session')
     if (!session.exerciseIds.includes(exerciseId)) {
@@ -46,7 +55,7 @@ export async function addSet(sessionId: ID, exerciseId: ID, values: SetValues): 
       sessionId,
       exerciseId,
       order: Math.max(0, ...existing.map((s) => s.order)) + 1,
-      ...cleanValues(exercise, values),
+      ...cleanInput(exercise, input),
       createdAt: now,
       updatedAt: now,
     }
@@ -56,7 +65,8 @@ export async function addSet(sessionId: ID, exerciseId: ID, values: SetValues): 
   })
 }
 
-export async function updateSet(id: ID, values: SetValues): Promise<SetEntry> {
+/** Replaces the set's values and note; a missing or blank note clears it. */
+export async function updateSet(id: ID, input: SetInput): Promise<SetEntry> {
   return db.transaction('rw', db.sets, db.exercises, async () => {
     const set = requireFound(await db.sets.get(id), 'Set')
     const exercise = requireFound(await db.exercises.get(set.exerciseId), 'Exercise')
@@ -66,7 +76,7 @@ export async function updateSet(id: ID, values: SetValues): Promise<SetEntry> {
       exerciseId: set.exerciseId,
       order: set.order,
       createdAt: set.createdAt,
-      ...cleanValues(exercise, values),
+      ...cleanInput(exercise, input),
       updatedAt: Date.now(),
     }
     await db.sets.put(next)
@@ -115,4 +125,10 @@ export async function previousPerformance(
     .filter(({ session }) => !current || session.startedAt < current.startedAt)
     .reverse()
     .slice(0, limit)
+}
+
+/** When the most recent set still in this session was logged, or undefined if it has none. */
+export async function lastSetLoggedAt(sessionId: ID): Promise<number | undefined> {
+  const sets = await db.sets.where('sessionId').equals(sessionId).toArray()
+  return sets.length > 0 ? Math.max(...sets.map((s) => s.createdAt)) : undefined
 }

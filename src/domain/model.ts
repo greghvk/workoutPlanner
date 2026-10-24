@@ -61,6 +61,8 @@ export type SetEntry = {
   reps?: number
   weightKg?: number
   durationSec?: number
+  /** Optional free text about this one set, e.g. "paused reps". */
+  note?: string
   createdAt: number
   updatedAt: number
 }

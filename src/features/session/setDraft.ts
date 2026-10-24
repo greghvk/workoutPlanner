@@ -1,24 +1,26 @@
-import type { SetValues } from '../../domain/model'
+import type { SetInput } from '../../data/repos/sets'
 import { formatKg, parseNumber } from '../../ui/format'
 
 /** A set as typed: raw text per field so partial input like "82," survives. */
-export type SetDraft = { weightKg: string; reps: string; durationSec: string }
+export type SetDraft = { weightKg: string; reps: string; durationSec: string; note: string }
 
-export function toDraft(values: SetValues): SetDraft {
+export function toDraft(input: SetInput): SetDraft {
   return {
-    weightKg: values.weightKg === undefined ? '' : formatKg(values.weightKg),
-    reps: values.reps === undefined ? '' : String(values.reps),
-    durationSec: values.durationSec === undefined ? '' : String(values.durationSec),
+    weightKg: input.weightKg === undefined ? '' : formatKg(input.weightKg),
+    reps: input.reps === undefined ? '' : String(input.reps),
+    durationSec: input.durationSec === undefined ? '' : String(input.durationSec),
+    note: input.note ?? '',
   }
 }
 
-export function fromDraft(draft: SetDraft): SetValues {
-  const values: SetValues = {}
+export function fromDraft(draft: SetDraft): SetInput {
+  const input: SetInput = {}
   const weightKg = parseNumber(draft.weightKg)
   const reps = parseNumber(draft.reps)
   const durationSec = parseNumber(draft.durationSec)
-  if (weightKg !== undefined) values.weightKg = weightKg
-  if (reps !== undefined) values.reps = reps
-  if (durationSec !== undefined) values.durationSec = durationSec
-  return values
+  if (weightKg !== undefined) input.weightKg = weightKg
+  if (reps !== undefined) input.reps = reps
+  if (durationSec !== undefined) input.durationSec = durationSec
+  if (draft.note.trim()) input.note = draft.note
+  return input
 }

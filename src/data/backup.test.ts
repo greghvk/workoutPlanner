@@ -22,7 +22,7 @@ async function seed() {
   await createWorkout({ name: 'Push', items: [{ exerciseId: bench.id, sets: 3, repMin: 8 }] })
   const s = await startSession()
   await addExerciseToSession(s.id, bench.id)
-  await addSet(s.id, bench.id, { weightKg: 80, reps: 5 })
+  await addSet(s.id, bench.id, { weightKg: 80, reps: 5, note: 'paused' })
   await finishSession(s.id)
   await logWeight('2026-01-02', 82.5)
 }
@@ -48,6 +48,7 @@ describe('backup', () => {
     const after = await createBackup()
     expect({ ...after, exportedAt: 0 }).toEqual({ ...before, exportedAt: 0 })
     expect((await listWeights())[0].weightKg).toBe(82.5)
+    expect((await db.sets.toArray())[0].note).toBe('paused')
   })
 
   it('rejects files that are not valid backups, with a reason', async () => {
@@ -62,6 +63,9 @@ describe('backup', () => {
     expect(tamper((b) => (b.version = 99))).toThrow('newer version')
     expect(tamper((b) => delete b.weights)).toThrow('missing its weigh-ins')
     expect(tamper((b) => (b.sets[0].reps = 'five'))).toThrow('damaged set (number 1)')
+    expect(tamper((b) => (b.sets[0].note = 42))).toThrow('damaged set (number 1)')
+    // Backups made before set notes existed still import.
+    expect(() => tamper((b) => delete b.sets[0].note)()).not.toThrow()
     expect(tamper((b) => (b.weights[0].date = '2026-02-30'))).toThrow('damaged weigh-in')
     expect(tamper((b) => (b.sets[0].exerciseId = 'gone'))).toThrow('missing exercises or workouts')
   })

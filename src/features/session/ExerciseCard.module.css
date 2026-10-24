@@ -82,16 +82,26 @@
 
 .setRow {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-3);
   width: 100%;
   min-height: 2.75rem;
-  padding: 0 var(--space-3);
+  padding: var(--space-2) var(--space-3);
   border: 0;
   background: var(--color-surface-raised);
   color: inherit;
   text-align: left;
   cursor: pointer;
+}
+
+.setNote {
+  flex-basis: 100%;
+  padding-left: calc(1.5rem + var(--space-3));
+  margin-top: calc(-1 * var(--space-2));
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
 }
 
 .setNumber {
@@ -150,6 +160,10 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
   gap: var(--space-3);
+}
+
+.addNote {
+  align-self: flex-start;
 }
 
 .actions {

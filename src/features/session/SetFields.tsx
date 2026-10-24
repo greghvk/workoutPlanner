@@ -1,5 +1,7 @@
+import { useState } from 'react'
 import type { ExerciseType } from '../../domain/model'
-import { Stepper } from '../../ui/components/Field'
+import { Button } from '../../ui/components/Button'
+import { Stepper, TextField } from '../../ui/components/Field'
 import styles from './ExerciseCard.module.css'
 import type { SetDraft } from './setDraft'
 
@@ -52,5 +54,40 @@ export function SetFields({
         />
       )}
     </div>
+  )
+}
+
+/**
+ * The set's optional note. When `collapsible`, it stays behind a "+ Note" button until wanted,
+ * so the usual case (no note) keeps the form short.
+ */
+export function SetNoteField({
+  value,
+  onChange,
+  collapsible = false,
+}: {
+  value: string
+  onChange: (note: string) => void
+  collapsible?: boolean
+}) {
+  const [open, setOpen] = useState(!collapsible || value !== '')
+  if (!open) {
+    return (
+      <Button size="small" variant="ghost" className={styles.addNote} onClick={() => setOpen(true)}>
+        + Note
+      </Button>
+    )
+  }
+  return (
+    <TextField
+      label="Note"
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+      // Opened on purpose, so typing can start straight away.
+      autoFocus={collapsible}
+      autoComplete="off"
+      enterKeyHint="done"
+      placeholder="Paused reps, felt heavy…"
+    />
   )
 }
