@@ -24,5 +24,6 @@ Keep both docs current: a change in behaviour or design gets a matching edit in 
 - Personal records are derived from sets, never stored.
 - Exercises and workouts referenced by history are archived, not deleted.
 - Schema changes need a new Dexie version in `src/data/db.ts`, and a check that backup export/import (`src/data/backup.ts`) still round-trips. Users have real data on their phone.
+- Backups exported by any earlier version must keep importing. When what a backup contains changes, add a backup generated with the _previous_ version's code (never hand-written) to `src/data/fixtures/`; `src/data/backup.compat.test.ts` picks it up automatically.
 - Styling: plain CSS modules with tokens in `src/ui/styles/tokens.css`. One dark "Destruction" theme (see `docs/design/`). Fonts are bundled through Fontsource so the app works offline; don't add CDN assets.
 - Match the surrounding code's style; Prettier and oxlint settle formatting and lint.

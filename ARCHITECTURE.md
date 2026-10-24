@@ -88,6 +88,7 @@ src/
     validate.ts      shared input checks (names, whole numbers, kilograms)
     repos/           exercises, workouts, sessions, sets, weights, records
     backup.ts        export/import JSON (validated, versioned)
+    fixtures/        backups exported by earlier app versions; must keep importing
   ui/
     components/      Button, Field, Segmented, List, PageHeader, AddExercise, ...
     chart/           LineChart (SVG) and axis scaling

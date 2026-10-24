@@ -1,0 +1,204 @@
+{
+  "format": "workout-planner-backup",
+  "version": 1,
+  "exportedAt": 1791822600000,
+  "exercises": [
+    {
+      "id": "84e17af4-fa09-477a-a2f1-6d8fb1ff3dc5",
+      "name": "Dips",
+      "type": "bodyweight_reps",
+      "archived": true,
+      "createdAt": 1790838000000,
+      "updatedAt": 1791438000000
+    },
+    {
+      "id": "a5167df7-b502-45d4-9d82-c22fdbbd87aa",
+      "name": "Bench Press",
+      "type": "weight_reps",
+      "notes": "Grip just outside the rings",
+      "archived": false,
+      "createdAt": 1790838000000,
+      "updatedAt": 1790838000000
+    },
+    {
+      "id": "db8a0d5f-7394-4c73-9b54-71411e13b97e",
+      "name": "Plank",
+      "type": "time",
+      "archived": false,
+      "createdAt": 1790838000000,
+      "updatedAt": 1790838000000
+    },
+    {
+      "id": "eebba55e-c5ce-454d-ab90-cd78d294fd4a",
+      "name": "Pull-ups",
+      "type": "bodyweight_reps",
+      "archived": false,
+      "createdAt": 1790838000000,
+      "updatedAt": 1790838000000
+    }
+  ],
+  "workouts": [
+    {
+      "id": "f901cf43-51cf-4211-a220-2249981731f2",
+      "name": "Push Day",
+      "items": [
+        {
+          "exerciseId": "a5167df7-b502-45d4-9d82-c22fdbbd87aa",
+          "sets": 3,
+          "repMin": 8,
+          "repMax": 12
+        },
+        {
+          "exerciseId": "84e17af4-fa09-477a-a2f1-6d8fb1ff3dc5",
+          "sets": 3,
+          "repMin": 10
+        },
+        {
+          "exerciseId": "db8a0d5f-7394-4c73-9b54-71411e13b97e",
+          "sets": 2,
+          "targetSec": 60
+        }
+      ],
+      "archived": false,
+      "createdAt": 1790838000000,
+      "updatedAt": 1790838000000
+    }
+  ],
+  "sessions": [
+    {
+      "id": "1b32e48a-8993-48e4-9d0f-3dbc1687b767",
+      "exerciseIds": [
+        "eebba55e-c5ce-454d-ab90-cd78d294fd4a",
+        "84e17af4-fa09-477a-a2f1-6d8fb1ff3dc5"
+      ],
+      "startedAt": 1791435600000,
+      "date": "2026-10-08",
+      "updatedAt": 1791438000000,
+      "endedAt": 1791438000000
+    },
+    {
+      "id": "85c8bd1d-cabd-4731-95b4-682f6816bfa7",
+      "workoutId": "f901cf43-51cf-4211-a220-2249981731f2",
+      "workoutName": "Push Day",
+      "exerciseIds": [
+        "a5167df7-b502-45d4-9d82-c22fdbbd87aa",
+        "84e17af4-fa09-477a-a2f1-6d8fb1ff3dc5",
+        "db8a0d5f-7394-4c73-9b54-71411e13b97e"
+      ],
+      "startedAt": 1791216000000,
+      "date": "2026-10-05",
+      "updatedAt": 1791219600000,
+      "notes": "First proper session.",
+      "endedAt": 1791219600000
+    },
+    {
+      "id": "88556710-2850-489c-8e3c-4bb48557a1f4",
+      "workoutId": "f901cf43-51cf-4211-a220-2249981731f2",
+      "workoutName": "Push Day",
+      "exerciseIds": [
+        "a5167df7-b502-45d4-9d82-c22fdbbd87aa",
+        "84e17af4-fa09-477a-a2f1-6d8fb1ff3dc5",
+        "db8a0d5f-7394-4c73-9b54-71411e13b97e"
+      ],
+      "startedAt": 1791820800000,
+      "date": "2026-10-12",
+      "updatedAt": 1791820800000
+    }
+  ],
+  "sets": [
+    {
+      "id": "132f031c-38e9-4e97-ba0b-225623a8c9cb",
+      "sessionId": "1b32e48a-8993-48e4-9d0f-3dbc1687b767",
+      "exerciseId": "eebba55e-c5ce-454d-ab90-cd78d294fd4a",
+      "order": 2,
+      "reps": 5,
+      "weightKg": 10,
+      "createdAt": 1791435600000,
+      "updatedAt": 1791435600000
+    },
+    {
+      "id": "639122b2-a8cd-458d-8b67-252641c053a4",
+      "sessionId": "1b32e48a-8993-48e4-9d0f-3dbc1687b767",
+      "exerciseId": "eebba55e-c5ce-454d-ab90-cd78d294fd4a",
+      "order": 1,
+      "reps": 8,
+      "createdAt": 1791435600000,
+      "updatedAt": 1791435600000
+    },
+    {
+      "id": "83acf2e9-be05-4424-a1d4-6ef49262b150",
+      "sessionId": "1b32e48a-8993-48e4-9d0f-3dbc1687b767",
+      "exerciseId": "84e17af4-fa09-477a-a2f1-6d8fb1ff3dc5",
+      "order": 1,
+      "reps": 6,
+      "weightKg": 7.5,
+      "createdAt": 1791435600000,
+      "updatedAt": 1791435600000
+    },
+    {
+      "id": "beb61bb3-825c-408e-b200-575a1cf01060",
+      "sessionId": "85c8bd1d-cabd-4731-95b4-682f6816bfa7",
+      "exerciseId": "db8a0d5f-7394-4c73-9b54-71411e13b97e",
+      "order": 1,
+      "durationSec": 60,
+      "createdAt": 1791216000000,
+      "updatedAt": 1791216000000
+    },
+    {
+      "id": "cfdf0641-5f97-425c-b3ab-da869366eefe",
+      "sessionId": "88556710-2850-489c-8e3c-4bb48557a1f4",
+      "exerciseId": "a5167df7-b502-45d4-9d82-c22fdbbd87aa",
+      "order": 1,
+      "weightKg": 65,
+      "reps": 8,
+      "createdAt": 1791820800000,
+      "updatedAt": 1791820800000
+    },
+    {
+      "id": "dcefce74-9e92-4ae5-8648-c049e19f6f64",
+      "sessionId": "85c8bd1d-cabd-4731-95b4-682f6816bfa7",
+      "exerciseId": "a5167df7-b502-45d4-9d82-c22fdbbd87aa",
+      "order": 1,
+      "weightKg": 60,
+      "reps": 10,
+      "createdAt": 1791216000000,
+      "updatedAt": 1791216000000
+    },
+    {
+      "id": "e21caea9-1c89-4bc8-90d0-2d7c088693aa",
+      "sessionId": "85c8bd1d-cabd-4731-95b4-682f6816bfa7",
+      "exerciseId": "84e17af4-fa09-477a-a2f1-6d8fb1ff3dc5",
+      "order": 1,
+      "reps": 12,
+      "createdAt": 1791216000000,
+      "updatedAt": 1791216000000
+    },
+    {
+      "id": "fa32d07c-ec0d-445e-9910-d4b54f8462c6",
+      "sessionId": "85c8bd1d-cabd-4731-95b4-682f6816bfa7",
+      "exerciseId": "a5167df7-b502-45d4-9d82-c22fdbbd87aa",
+      "order": 2,
+      "weightKg": 62.5,
+      "reps": 8,
+      "createdAt": 1791216000000,
+      "updatedAt": 1791216000000
+    }
+  ],
+  "weights": [
+    {
+      "date": "2026-10-01",
+      "weightKg": 82.4,
+      "updatedAt": 1791820800000
+    },
+    {
+      "date": "2026-10-05",
+      "weightKg": 81.95,
+      "updatedAt": 1791820800000
+    },
+    {
+      "date": "2026-10-12",
+      "weightKg": 81.6,
+      "updatedAt": 1791820800000
+    }
+  ]
+}
