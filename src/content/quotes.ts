@@ -1,9 +1,11 @@
 import type { Quote } from '../domain/quotes'
 
 /**
- * Real quotes with their real attribution, each followed by a deadpan gym punchline.
- * Keep `text` and `author` accurate; the joke lives only in `twist`. Skip quotes whose
- * attribution is disputed, however famous.
+ * Real inspirational or philosophical quotes with their real attribution, each followed by a
+ * deadpan gym punchline. Film and TV lines are welcome when they inspire, not when they're only
+ * there for the joke. Keep `text` and
+ * `author` accurate (classics in a standard translation); the joke lives only in `twist`. Skip
+ * quotes whose attribution is disputed, however famous, and ones too solemn to joke under.
  */
 export const quotes: Quote[] = [
   {
@@ -37,16 +39,6 @@ export const quotes: Quote[] = [
     text: 'Everybody wants to be a bodybuilder, but don’t nobody want to lift no heavy-ass weights.',
     author: 'Ronnie Coleman',
     twist: 'Everybody wants the arms. Nobody wants the legs.',
-  },
-  {
-    text: 'Yeah buddy! Light weight, baby!',
-    author: 'Ronnie Coleman',
-    twist: 'Said before the set. Never during.',
-  },
-  {
-    text: 'Ain’t nothin’ but a peanut.',
-    author: 'Ronnie Coleman',
-    twist: 'Everything is a peanut once the pre-workout kicks in.',
   },
   {
     text: 'The last three or four reps is what makes the muscle grow.',
@@ -170,11 +162,6 @@ export const quotes: Quote[] = [
     twist: 'Suffer now. Mention it in the changing room later.',
   },
   {
-    text: 'I am the greatest.',
-    author: 'Muhammad Ali',
-    twist: 'Said after one PR. Fair enough, honestly.',
-  },
-  {
     text: 'Fall seven times, stand up eight.',
     author: 'Japanese proverb',
     twist: 'Fail the seventh rep. Get a spotter for the eighth.',
@@ -183,22 +170,6 @@ export const quotes: Quote[] = [
     text: 'Rome wasn’t built in a day.',
     author: 'Proverb',
     twist: 'Neither were calves. Some say they never are.',
-  },
-  {
-    text: 'Ask not what your country can do for you — ask what you can do for your country.',
-    author: 'John F. Kennedy',
-    source: 'Inaugural address, 1961',
-    twist: 'Ask not what the squat rack can do for you. Someone is curling in it.',
-  },
-  {
-    text: 'That’s one small step for man, one giant leap for mankind.',
-    author: 'Neil Armstrong',
-    twist: 'Still more steps than most lifters’ cardio.',
-  },
-  {
-    text: 'Veni, vidi, vici.',
-    author: 'Julius Caesar',
-    twist: 'I came, I saw, I took a mirror selfie.',
   },
   {
     text: 'Carpe diem.',
@@ -229,12 +200,6 @@ export const quotes: Quote[] = [
     author: 'René Descartes',
     source: 'Discourse on the Method',
     twist: 'I lift, therefore I mention it.',
-  },
-  {
-    text: 'Hell is other people.',
-    author: 'Jean-Paul Sartre',
-    source: 'No Exit',
-    twist: 'Specifically the ones who don’t wipe the bench.',
   },
   {
     text: 'Slow and steady wins the race.',
@@ -272,22 +237,254 @@ export const quotes: Quote[] = [
     twist: 'You can’t stop the soreness, but you can learn to take the stairs sideways.',
   },
   {
-    text: 'To be, or not to be: that is the question.',
-    author: 'William Shakespeare',
-    source: 'Hamlet',
-    twist: 'To bulk, or to cut: that is the question. Every January.',
-  },
-  {
     text: 'Once more unto the breach, dear friends, once more.',
     author: 'William Shakespeare',
     source: 'Henry V',
     twist: 'One more set. Then, obviously, one more.',
   },
   {
-    text: 'Keep calm and carry on.',
-    author: 'UK Ministry of Information',
-    source: 'poster, 1939',
-    twist: 'Farmer’s walks, ideally.',
+    text: 'Waste no more time arguing what a good man should be. Be one.',
+    author: 'Marcus Aurelius',
+    source: 'Meditations',
+    twist: 'Same goes for arguing about form online.',
+  },
+  {
+    text: 'If it is not right, do not do it; if it is not true, do not say it.',
+    author: 'Marcus Aurelius',
+    source: 'Meditations',
+    twist: 'That includes your bench max.',
+  },
+  {
+    text: 'Very little is needed to make a happy life.',
+    author: 'Marcus Aurelius',
+    source: 'Meditations',
+    twist: 'A barbell, some plates, chicken and rice.',
+  },
+  {
+    text: 'The soul becomes dyed with the colour of its thoughts.',
+    author: 'Marcus Aurelius',
+    source: 'Meditations',
+    twist: 'Mostly protein. Some creatine.',
+  },
+  {
+    text: 'We suffer more often in imagination than in reality.',
+    author: 'Seneca',
+    source: 'Letters to Lucilius',
+    twist: 'Leg day is always worse the night before.',
+  },
+  {
+    text: 'It is not because things are difficult that we do not dare, but because we do not dare, things are difficult.',
+    author: 'Seneca',
+    source: 'Letters to Lucilius',
+    twist: 'Load the bar first. Think about it after.',
+  },
+  {
+    text: 'While we are postponing, life speeds by.',
+    author: 'Seneca',
+    source: 'Letters to Lucilius',
+    twist: 'Leg day has been postponed since March.',
+  },
+  {
+    text: 'For sometimes it is an act of bravery even to live.',
+    author: 'Seneca',
+    source: 'Letters to Lucilius',
+    twist: 'Or to stand up the day after leg day.',
+  },
+  {
+    text: 'First say to yourself what you would be; and then do what you have to do.',
+    author: 'Epictetus',
+    source: 'Discourses',
+    twist: 'Then log it. Otherwise it didn’t happen.',
+  },
+  {
+    text: 'Men are disturbed, not by things, but by the principles and notions which they form concerning things.',
+    author: 'Epictetus',
+    source: 'Enchiridion',
+    twist: 'The bar weighs 20 kg. Your opinion of it weighs 200.',
+  },
+  {
+    text: 'One must still have chaos in oneself to be able to give birth to a dancing star.',
+    author: 'Friedrich Nietzsche',
+    source: 'Thus Spoke Zarathustra',
+    twist: 'Pre-workout supplies the chaos.',
+  },
+  {
+    text: 'If we have our own why in life, we shall get along with almost any how.',
+    author: 'Friedrich Nietzsche',
+    source: 'Twilight of the Idols',
+    twist: 'The why is summer. The how is, unfortunately, cardio.',
+  },
+  {
+    text: 'In the midst of winter, I found there was, within me, an invincible summer.',
+    author: 'Albert Camus',
+    source: 'Return to Tipasa',
+    twist: 'Summer bodies are built in winter. Everyone knows this.',
+  },
+  {
+    text: 'The struggle itself toward the heights is enough to fill a man’s heart. One must imagine Sisyphus happy.',
+    author: 'Albert Camus',
+    source: 'The Myth of Sisyphus',
+    twist: 'Same rock every week. Never once deloaded.',
+  },
+  {
+    text: 'Life can only be understood backwards; but it must be lived forwards.',
+    author: 'Søren Kierkegaard',
+    source: 'Journals',
+    twist: 'Same as a training log.',
+  },
+  {
+    text: 'We are all in the gutter, but some of us are looking at the stars.',
+    author: 'Oscar Wilde',
+    source: 'Lady Windermere’s Fan',
+    twist: 'Some of us are looking at the mirror.',
+  },
+  {
+    text: 'There is nothing either good or bad, but thinking makes it so.',
+    author: 'William Shakespeare',
+    source: 'Hamlet',
+    twist: 'Except the smell in the changing room.',
+  },
+  {
+    text: 'Our doubts are traitors, and make us lose the good we oft might win, by fearing to attempt.',
+    author: 'William Shakespeare',
+    source: 'Measure for Measure',
+    twist: 'Put the plate on. The bar will tell you.',
+  },
+  {
+    text: 'Ever tried. Ever failed. No matter. Try again. Fail again. Fail better.',
+    author: 'Samuel Beckett',
+    source: 'Worstward Ho',
+    twist: 'Progressive overload, explained.',
+  },
+  {
+    text: 'Fear is the mind-killer.',
+    author: 'Frank Herbert',
+    source: 'Dune',
+    twist: 'Ego is the back-killer.',
+  },
+  {
+    text: 'All we have to decide is what to do with the time that is given us.',
+    author: 'J.R.R. Tolkien',
+    source: 'The Fellowship of the Ring',
+    twist: 'Rest ninety seconds. Not nine minutes.',
+  },
+  {
+    text: 'It’s when you know you’re licked before you begin but you begin anyway and you see it through no matter what.',
+    author: 'Harper Lee',
+    source: 'To Kill a Mockingbird',
+    twist: 'Also known as the last set.',
+  },
+  {
+    text: 'And, when you want something, all the universe conspires in helping you to achieve it.',
+    author: 'Paulo Coelho',
+    source: 'The Alchemist',
+    twist: 'The universe still won’t spot you.',
+  },
+  {
+    text: 'He who overcomes others is strong; he who overcomes himself is mighty.',
+    author: 'Lao Tzu',
+    source: 'Tao Te Ching',
+    twist: 'He who overcomes the urge to skip legs is mightiest.',
+  },
+  {
+    text: 'For the things we have to learn before we can do them, we learn by doing them.',
+    author: 'Aristotle',
+    source: 'Nicomachean Ethics',
+    twist: 'Nobody learned to deadlift from the comments.',
+  },
+  {
+    text: 'To conquer oneself is the first and best of all victories.',
+    author: 'Plato',
+    source: 'Laws',
+    twist: 'The second best is out-lifting the guy on the next bench.',
+  },
+  {
+    text: 'Character is destiny.',
+    author: 'Heraclitus',
+    twist: 'And form is everything.',
+  },
+  {
+    text: 'Become such as you are, having learned what that is.',
+    author: 'Pindar',
+    source: 'Pythian Odes',
+    twist: 'Step one: better lighting in the changing room.',
+  },
+  {
+    text: 'They can because they think they can.',
+    author: 'Virgil',
+    source: 'Aeneid',
+    twist: 'Right up until the third rep.',
+  },
+  {
+    text: 'He who has begun is half done. Dare to be wise.',
+    author: 'Horace',
+    source: 'Epistles',
+    twist: 'Getting changed counts as the warm-up.',
+  },
+  {
+    text: 'Be patient and tough; some day this pain will be useful to you.',
+    author: 'Ovid',
+    source: 'Amores',
+    twist: 'Mostly as a story in the changing room.',
+  },
+  {
+    text: 'Great works are performed, not by strength, but perseverance.',
+    author: 'Samuel Johnson',
+    source: 'Rasselas',
+    twist: 'Strength also helps, to be fair.',
+  },
+  {
+    text: 'A wise man will make more opportunities than he finds.',
+    author: 'Francis Bacon',
+    source: 'Essays',
+    twist: 'Like a free squat rack at six in the morning.',
+  },
+  {
+    text: 'Never give in, never give in, never, never, never, never—in nothing, great or small, large or petty—never give in except to convictions of honour and good sense.',
+    author: 'Winston Churchill',
+    source: 'Harrow School speech, 1941',
+    twist: 'Good sense being a deload week.',
+  },
+  {
+    text: 'Nothing in the world is worth having or worth doing unless it means effort, pain, difficulty.',
+    author: 'Theodore Roosevelt',
+    source: 'Labor Day speech, 1903',
+    twist: 'And at least one plate a side.',
+  },
+  {
+    text: 'Life is either a daring adventure, or nothing.',
+    author: 'Helen Keller',
+    source: 'The Open Door',
+    twist: 'So is the free-weights area on a Monday.',
+  },
+  {
+    text: 'You must do the thing you think you cannot do.',
+    author: 'Eleanor Roosevelt',
+    source: 'You Learn by Living',
+    twist: 'It’s called legs.',
+  },
+  {
+    text: 'The world breaks every one and afterward many are strong at the broken places.',
+    author: 'Ernest Hemingway',
+    source: 'A Farewell to Arms',
+    twist: 'That’s basically hypertrophy.',
+  },
+  {
+    text: 'The only way of discovering the limits of the possible is to venture a little way past them into the impossible.',
+    author: 'Arthur C. Clarke',
+    source: 'Hazards of Prophecy',
+    twist: 'Bring a spotter. Ideally one who’s paying attention.',
+  },
+  {
+    text: 'Courage doesn’t always roar. Sometimes courage is the little voice at the end of the day that says I’ll try again tomorrow.',
+    author: 'Mary Anne Radmacher',
+    twist: 'Tomorrow is still leg day.',
+  },
+  {
+    text: 'You do not rise to the level of your goals. You fall to the level of your systems.',
+    author: 'James Clear',
+    source: 'Atomic Habits',
+    twist: 'A training log is a system. You’re holding one.',
   },
   {
     text: 'With great power comes great responsibility.',
@@ -296,39 +493,33 @@ export const quotes: Quote[] = [
     twist: 'Re-rack your weights.',
   },
   {
-    text: 'I’ll be back.',
-    author: 'The Terminator',
-    source: 'The Terminator (1984)',
-    twist: 'Said every new member in January. Respect to the ones who meant it.',
-  },
-  {
-    text: 'You’re gonna need a bigger boat.',
-    author: 'Martin Brody',
-    source: 'Jaws (1975)',
-    twist: 'You’re gonna need a bigger shaker.',
-  },
-  {
     text: 'Life moves pretty fast. If you don’t stop and look around once in a while, you could miss it.',
     author: 'Ferris Bueller',
     source: 'Ferris Bueller’s Day Off (1986)',
     twist: 'Rest between sets, on the other hand, moves very slowly.',
   },
   {
-    text: 'There’s no crying in baseball!',
-    author: 'Jimmy Dugan',
-    source: 'A League of Their Own (1992)',
-    twist: 'Leg day is another matter.',
+    text: 'Get busy living, or get busy dying.',
+    author: 'Andy Dufresne',
+    source: 'The Shawshank Redemption (1994)',
+    twist: 'Most people choose chest day.',
   },
   {
-    text: 'Just keep swimming.',
-    author: 'Dory',
-    source: 'Finding Nemo (2003)',
-    twist: 'Just keep lifting. Same idea, less chlorine.',
+    text: 'What we do in life echoes in eternity.',
+    author: 'Maximus',
+    source: 'Gladiator (2000)',
+    twist: 'So does a dropped deadlift.',
   },
   {
-    text: 'Winter is coming.',
-    author: 'Ned Stark',
-    source: 'Game of Thrones',
-    twist: 'So is hoodie season. Bulk accordingly.',
+    text: 'Why do we fall, Bruce? So we can learn to pick ourselves up.',
+    author: 'Thomas Wayne',
+    source: 'Batman Begins (2005)',
+    twist: 'Then the plates off the floor.',
+  },
+  {
+    text: 'Oh yes, the past can hurt. But the way I see it, you can either run from it, or learn from it.',
+    author: 'Rafiki',
+    source: 'The Lion King (1994)',
+    twist: 'Same goes for last week’s failed rep.',
   },
 ]

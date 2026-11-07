@@ -135,6 +135,8 @@ test('browse earlier weeks and unfold what was done on a day', async ({ page }) 
   await expect(week.getByRole('heading')).toHaveText('21–27 Sept · 0 workouts')
 
   // Swiping the poster moves between weeks too: right for earlier, left for later.
+  await expect(page.getByRole('blockquote')).toBeVisible() // the quote above it has settled
+  await week.getByRole('list').scrollIntoViewIfNeeded()
   const box = (await week.getByRole('list').boundingBox())!
   const y = box.y + box.height / 2
   await swipe(page, 100, 300, y)

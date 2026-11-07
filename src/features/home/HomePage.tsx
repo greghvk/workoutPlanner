@@ -1,13 +1,14 @@
 import { useLiveQuery } from 'dexie-react-hooks'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
-import { quotes } from '../../content/quotes'
 import { lastExportAt } from '../../data/backup'
 import { db } from '../../data/db'
 import { listPersonalRecords } from '../../data/repos/records'
+import { quoteOfTheDay } from '../../data/repos/quotes'
 import { getActiveSession } from '../../data/repos/sessions'
 import { getWeight } from '../../data/repos/weights'
 import { toLocalDate } from '../../domain/dates'
-import { quoteForDate } from '../../domain/quotes'
+import type { Quote } from '../../domain/quotes'
 import { formatElapsed, formatKg, formatRelativeDay, formatSet } from '../../ui/format'
 import { useNow } from '../../ui/hooks/useNow'
 import styles from './HomePage.module.css'
@@ -22,7 +23,14 @@ export function HomePage() {
   const now = useNow()
   const today = new Date(now)
   const todayDate = toLocalDate(today)
-  const quote = quoteForDate(today, quotes)
+  const [quote, setQuote] = useState<Quote>()
+  useEffect(() => {
+    let current = true
+    void quoteOfTheDay(todayDate).then((q) => current && setQuote(q))
+    return () => {
+      current = false
+    }
+  }, [todayDate])
 
   const data = useLiveQuery(async () => {
     const [active, weight, records, lastExport, workoutCount] = await Promise.all([
@@ -51,14 +59,16 @@ export function HomePage() {
         </p>
       </header>
 
-      <figure className={styles.quote}>
-        <blockquote className={styles.quoteText}>“{quote.text}”</blockquote>
-        <figcaption className={styles.quoteAuthor}>
-          — {quote.author}
-          {quote.source && <span className={styles.quoteSource}>, {quote.source}</span>}
-        </figcaption>
-        <p className={styles.twist}>{quote.twist}</p>
-      </figure>
+      {quote && (
+        <figure className={styles.quote}>
+          <blockquote className={styles.quoteText}>“{quote.text}”</blockquote>
+          <figcaption className={styles.quoteAuthor}>
+            — {quote.author}
+            {quote.source && <span className={styles.quoteSource}>, {quote.source}</span>}
+          </figcaption>
+          <p className={styles.twist}>{quote.twist}</p>
+        </figure>
+      )}
 
       <nav aria-label="Main">
         <ul className={styles.actions}>

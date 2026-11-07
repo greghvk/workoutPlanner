@@ -68,6 +68,7 @@ Indexes: `SetEntry.sessionId`, `SetEntry.exerciseId`, `Session.startedAt`, `Sess
 - **Time since last set is derived** from the latest `SetEntry.createdAt` in the active session, so editing a set doesn't restart it and deleting the latest set falls back to the one before. Nothing extra is stored.
 - **The week shown on the home page is in the URL** (`/?week=-2`), so returning from a workout opened from the day overview lands on the same week. The session page takes its Back target from router state (`{ back }`), falling back to `/history`.
 - **Swipe back is ours only in the installed app** (`useSwipeBack`), where iOS offers none; in a browser tab it would fight the browser's own. It clicks the page's `data-back-link`, so it always matches ← Back. Other horizontal swipes (the week poster) ignore touches starting within `EDGE_SWIPE_PX` of the edge.
+- **Quote history is device-local** (`meta.quoteHistory`: today's pick and the texts seen this round), not part of backups; losing it only starts a new round. Quotes are keyed by text, so editing the list never needs a migration.
 - **Pinned workout controls** (`RevealBar`) follow the last scroll direction (`useScrollDirection`) and hide while the in-page original is on screen (`useInView`). Hidden bars use `visibility: hidden`, so they are also gone for screen readers and taps.
 - **Set notes are an optional, unindexed field**, so adding them needed no Dexie version bump; backups without notes still import.
 - **Archive, never hard-delete**, exercises and workouts referenced by history.
@@ -83,13 +84,13 @@ src/
     dates.ts         local-date helpers, week range
     movingAverage.ts trailing 7-calendar-day average
     records.ts       e1RM, PR detection, latest PR
-    quotes.ts        quote-of-the-day selection (day index % length)
+    quotes.ts        quote-of-the-day pick: random, no repeats until every quote was shown
     prefill.ts       suggest set values: the set just logged, else last session's first
   data/
     db.ts            Dexie schema + versions/migrations
     errors.ts        ValidationError (message safe to show the user), NotFoundError
     validate.ts      shared input checks (names, whole numbers, kilograms)
-    repos/           exercises, workouts, sessions, sets, weights, records
+    repos/           exercises, workouts, sessions, sets, weights, records, quotes
     backup.ts        export/import JSON (validated, versioned)
     fixtures/        backups exported by earlier app versions; must keep importing
   ui/

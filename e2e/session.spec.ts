@@ -281,11 +281,14 @@ test('back and finish slide in while scrolling, unless already on screen', async
 
   // At the very bottom the page's own Finish button is on screen, so the bar stays away.
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
+  await expect(top).toBeHidden()
   await expect(bottom).toBeHidden()
 
+  // Each step waits for the bars to react: scroll jumps within one frame make a single event.
   await scrollBy(-400)
   await expect(top).toBeVisible()
   await scrollBy(100)
+  await expect(bottom).toBeVisible()
   await bottom.getByRole('button', { name: 'Finish' }).click()
   await expect(page).toHaveURL(/\/$/)
 })

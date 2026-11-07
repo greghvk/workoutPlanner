@@ -6,12 +6,12 @@ Single user, installable web app (PWA), local-first, works offline. All weights 
 ## 1. Front page
 
 - Its purpose is to make the user feel good. Visual style: **"Destruction"**, after the gym-meme "bro split" posters: near-black, blood red, bone white, heavy condensed capitals, brush-script day names, grain and torn edges. Dark only.
-- **Quote of the day**: a different inspirational quote each day, e.g.
+- **Quote of the day**: a different inspirational or philosophical quote each day (film and TV lines too, but nothing cheesy or nonsensical), e.g.
   _"Practice like you've never won, play like you've never lost." — Michael Jordan_.
   Every quote keeps its real wording and attribution (no disputed attributions) and gets a short, deadpan
   punchline underneath that leans on gym-bro stereotypes rather than trying hard to be funny
   (e.g. _"With great power comes great responsibility." — Uncle Ben → "Re-rack your weights."_).
-  Quotes cycle when the list runs out.
+  Each day brings a random quote not shown yet; only once every quote has been shown does a new round start (never opening with yesterday's quote). Quotes added later join the current round.
 - **This week**: a bro-split poster, one row per day (Mon–Sun): the day name in brush script, then what was trained that day, or "REST." if nothing was logged. No streak counter — nothing punishes a missed day.
   - **Earlier weeks**: ‹ › arrows beside the title, or a sideways swipe on the poster (right for earlier), move a week at a time, never past the current week. The title reads "This week", "Last week", then the dates (e.g. "21–27 Sept").
   - **Day overview**: tapping a trained day unfolds, under its row, each exercise's sets that day (e.g. "Bench Press · 80 kg × 6 · 80 kg × 6"), with a link to open the full workout. Back from that workout returns to the same week.
