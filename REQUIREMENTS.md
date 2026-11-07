@@ -58,7 +58,8 @@ Single user, installable web app (PWA), local-first, works offline. All weights 
 - **PR flag**: a set that sets a personal record is highlighted when logged.
 - Session **notes** (free text).
 - **Autosave**: every change is saved immediately. If the app closes mid-session, it resumes where it left off. One active session at a time.
-- Finish session; edit or delete sets and sessions afterwards.
+- **Pinned controls**: on a long workout, scrolling up slides in a bar with Back, and scrolling down slides in a bar with Finish (and the clocks). Each bar stays away while the page's own Back or Finish is on screen.
+- Finish session, which returns to the front page; edit or delete sets and sessions afterwards.
 
 ## 6. History & progress
 

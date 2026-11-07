@@ -66,6 +66,7 @@ Indexes: `SetEntry.sessionId`, `SetEntry.exerciseId`, `Session.startedAt`, `Sess
 - **Finishing a session with no sets discards it** instead of saving an empty workout.
 - **Personal records** compare each set with everything logged before it, including earlier sets in the same session. Nothing in an exercise's first session counts, since there is nothing to beat yet.
 - **Time since last set is derived** from the latest `SetEntry.createdAt` in the active session, so editing a set doesn't restart it and deleting the latest set falls back to the one before. Nothing extra is stored.
+- **Pinned workout controls** (`RevealBar`) follow the last scroll direction (`useScrollDirection`) and hide while the in-page original is on screen (`useInView`). Hidden bars use `visibility: hidden`, so they are also gone for screen readers and taps.
 - **Set notes are an optional, unindexed field**, so adding them needed no Dexie version bump; backups without notes still import.
 - **Archive, never hard-delete**, exercises and workouts referenced by history.
 - **Dates are local `YYYY-MM-DD` strings** for anything day-based, so time zones don't shift a weigh-in to the wrong day.

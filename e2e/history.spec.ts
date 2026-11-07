@@ -16,7 +16,7 @@ async function workoutOn(page: Page, when: string, sets: [string, string][]) {
   }
   await page.clock.setFixedTime(new Date(new Date(when).getTime() + 47 * 60_000))
   await page.getByRole('button', { name: 'Finish workout' }).click()
-  await expect(page).toHaveURL(/\/history\/sessions\//)
+  await expect(page).toHaveURL(/\/$/)
 }
 
 test.beforeEach(async ({ page }) => {

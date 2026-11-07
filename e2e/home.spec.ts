@@ -52,7 +52,7 @@ test('shows the week, today’s weight, the latest PR and a workout to continue'
       bench.getByRole('list', { name: 'Bench Press sets' }).getByRole('listitem'),
     ).toHaveCount(2)
     await page.getByRole('button', { name: 'Finish workout' }).click()
-    await expect(page).toHaveURL(/\/history\/sessions\//)
+    await expect(page).toHaveURL(/\/$/)
   }
 
   await page.clock.setFixedTime(new Date('2026-10-08T07:30:00'))

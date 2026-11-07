@@ -14,6 +14,12 @@ async function startPushDay(page: Page) {
   await expect(page.getByRole('heading', { level: 1, name: 'Push Day' })).toBeVisible()
 }
 
+async function openLatestWorkout(page: Page) {
+  await page.getByRole('link', { name: 'History' }).click()
+  await page.getByRole('list', { name: 'Workouts' }).getByRole('link').first().click()
+  await expect(page).toHaveURL(/\/history\/sessions\//)
+}
+
 test('log, edit and delete sets, then finish', async ({ page }) => {
   await setUp(page)
   await startPushDay(page)
@@ -63,7 +69,9 @@ test('log, edit and delete sets, then finish', async ({ page }) => {
 
   await page.getByLabel('Notes').fill('Felt strong. Left side especially.')
   await page.getByRole('button', { name: 'Finish workout' }).click()
-  await expect(page).toHaveURL(/\/history\/sessions\//)
+  // Finishing goes back to the front page; the workout is in history.
+  await expect(page).toHaveURL(/\/$/)
+  await openLatestWorkout(page)
   await expect(page.getByRole('heading', { level: 1, name: 'Push Day' })).toBeVisible()
   await expect(page.getByLabel('Notes')).toHaveValue('Felt strong. Left side especially.')
 })
@@ -81,7 +89,7 @@ test('shows last time, prefills from it and flags personal records', async ({ pa
   // Nothing is a PR in an exercise's first session.
   await expect(bench.getByText('PR', { exact: true })).toHaveCount(0)
   await page.getByRole('button', { name: 'Finish workout' }).click()
-  await expect(page).toHaveURL(/\/history\/sessions\//)
+  await expect(page).toHaveURL(/\/$/)
 
   await startPushDay(page)
   await expect(bench.getByLabel('Previous sessions')).toContainText('80 kg × 6, 70 kg × 10')
@@ -217,7 +225,8 @@ test('notes on single sets: add while logging, edit later, see them next time', 
   ).toBeVisible()
 
   await page.getByRole('button', { name: 'Finish workout' }).click()
-  await expect(page).toHaveURL(/\/history\/sessions\//)
+  await expect(page).toHaveURL(/\/$/)
+  await openLatestWorkout(page)
   await expect(sets.getByRole('button', { name: /Set 1.*Note: Paused reps/ })).toBeVisible()
 
   // Next time, last session's notes are shown with its sets.
@@ -251,4 +260,31 @@ test('set inputs are wide enough to show a whole weight', async ({ page }) => {
         .map((input) => (input as HTMLInputElement).value),
     )
   expect(clipped).toEqual([])
+})
+
+test('back and finish slide in while scrolling, unless already on screen', async ({ page }) => {
+  await setUp(page)
+  await startPushDay(page)
+  const top = page.getByRole('region', { name: 'Pinned header' })
+  const bottom = page.getByRole('region', { name: 'Pinned finish' })
+  const scrollBy = (y: number) => page.evaluate((dy) => window.scrollBy(0, dy), y)
+  await expect(top).toBeHidden()
+  await expect(bottom).toBeHidden()
+
+  await scrollBy(400)
+  await expect(bottom).toBeVisible()
+  await expect(top).toBeHidden()
+
+  await scrollBy(-100)
+  await expect(top.getByRole('link', { name: '← Back' })).toBeVisible()
+  await expect(bottom).toBeHidden()
+
+  // At the very bottom the page's own Finish button is on screen, so the bar stays away.
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
+  await expect(bottom).toBeHidden()
+
+  await scrollBy(-400)
+  await scrollBy(100)
+  await bottom.getByRole('button', { name: 'Finish' }).click()
+  await expect(page).toHaveURL(/\/$/)
 })
