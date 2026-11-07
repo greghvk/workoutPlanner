@@ -13,6 +13,8 @@ Single user, installable web app (PWA), local-first, works offline. All weights 
   (e.g. _"With great power comes great responsibility." — Uncle Ben → "Re-rack your weights."_).
   Quotes cycle when the list runs out.
 - **This week**: a bro-split poster, one row per day (Mon–Sun): the day name in brush script, then what was trained that day, or "REST." if nothing was logged. No streak counter — nothing punishes a missed day.
+  - **Earlier weeks**: ‹ › arrows beside the title, or a sideways swipe on the poster (right for earlier), move a week at a time, never past the current week. The title reads "This week", "Last week", then the dates (e.g. "21–27 Sept").
+  - **Day overview**: tapping a trained day unfolds, under its row, each exercise's sets that day (e.g. "Bench Press · 80 kg × 6 · 80 kg × 6"), with a link to open the full workout. Back from that workout returns to the same week.
 - **Latest personal record**, e.g. "New PR: Bench Press 80 kg × 6 · 3 days ago" (hidden if none yet).
 - One-tap actions:
   - Start workout — or **Continue workout** if one is in progress
@@ -58,7 +60,7 @@ Single user, installable web app (PWA), local-first, works offline. All weights 
 - **PR flag**: a set that sets a personal record is highlighted when logged.
 - Session **notes** (free text).
 - **Autosave**: every change is saved immediately. If the app closes mid-session, it resumes where it left off. One active session at a time.
-- **Pinned controls**: on a long workout, scrolling up slides in a bar with Back, and scrolling down slides in a bar with Finish (and the clocks). Each bar stays away while the page's own Back or Finish is on screen.
+- **Pinned controls**: on a long workout, scrolling up slides in a bar with Back, and scrolling down slides in a bar with the clocks, Discard (two taps) and Finish. Each bar stays away while the page's own Back or Finish is on screen.
 - Finish session, which returns to the front page; edit or delete sets and sessions afterwards.
 
 ## 6. History & progress
@@ -73,7 +75,11 @@ Single user, installable web app (PWA), local-first, works offline. All weights 
 - Bodyweight × reps: new max reps (at the same or higher added weight).
 - Time: new longest duration.
 
-## 8. Data safety
+## 8. Navigation
+
+- **Swipe back**: in the installed app, swiping right from the left edge of the screen does what the page's ← Back link does; the page follows the finger and springs back if the swipe is too short. Browser tabs keep the browser's own back swipe instead.
+
+## 9. Data safety
 
 - Request persistent browser storage.
 - **Export** all data to a JSON file; **import** it back (replaces existing data after confirmation).

@@ -90,6 +90,9 @@ export function ActiveSessionPage() {
       </Stack>
       <RevealBar edge="bottom" label="Pinned finish" shown={direction === 'down' && !finishInView}>
         <span className={styles.barMeta}>{clocks}</span>
+        <ConfirmButton onConfirm={discard} confirmLabel="Sure?" disabled={pending}>
+          Discard
+        </ConfirmButton>
         <Button variant="primary" disabled={pending} onClick={finish}>
           Finish
         </Button>

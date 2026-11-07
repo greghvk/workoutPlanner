@@ -7,6 +7,7 @@ import {
   formatKg,
   formatRelativeDay,
   formatSet,
+  formatWeekRange,
   parseNumber,
 } from './format'
 
@@ -54,5 +55,13 @@ describe('format', () => {
     expect(parseNumber(' 82,5 ')).toBe(82.5)
     expect(parseNumber('')).toBeUndefined()
     expect(parseNumber('abc')).toBeNaN()
+  })
+
+  it('formats week ranges', () => {
+    const today = '2026-10-08'
+    expect(formatWeekRange('2026-10-05', '2026-10-11', today)).toBe('5–11 Oct')
+    expect(formatWeekRange('2026-09-28', '2026-10-04', today)).toBe('28 Sept – 4 Oct')
+    expect(formatWeekRange('2025-12-22', '2025-12-28', today)).toBe('22–28 Dec 2025')
+    expect(formatWeekRange('2025-12-29', '2026-01-04', today)).toBe('29 Dec 2025 – 4 Jan')
   })
 })

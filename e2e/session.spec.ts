@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { createExercise, createWorkout, fill } from './helpers.ts'
+import { createExercise, createWorkout, fill, runAsInstalledApp, swipe } from './helpers.ts'
 
 async function setUp(page: Page) {
   await createExercise(page, 'Bench Press', 'Weight × reps')
@@ -284,7 +284,38 @@ test('back and finish slide in while scrolling, unless already on screen', async
   await expect(bottom).toBeHidden()
 
   await scrollBy(-400)
+  await expect(top).toBeVisible()
   await scrollBy(100)
   await bottom.getByRole('button', { name: 'Finish' }).click()
+  await expect(page).toHaveURL(/\/$/)
+})
+
+test('the pinned finish bar can discard the workout too', async ({ page }) => {
+  await setUp(page)
+  await startPushDay(page)
+  const bottom = page.getByRole('region', { name: 'Pinned finish' })
+  await page.evaluate(() => window.scrollBy(0, 400))
+  await bottom.getByRole('button', { name: 'Discard' }).click()
+  await bottom.getByRole('button', { name: 'Sure?' }).click()
+  await expect(page).toHaveURL(/\/$/)
+  await expect(page.getByRole('link', { name: 'Start workout' })).toBeVisible()
+})
+
+test('in the installed app, swiping right from the edge goes back', async ({ page }) => {
+  await runAsInstalledApp(page)
+  await createExercise(page, 'Bench Press', 'Weight × reps')
+  await page.getByRole('link', { name: 'Bench Press' }).click()
+  await expect(page).toHaveURL(/\/library\/exercises\/.+/)
+
+  // A short drag springs back; starting away from the edge does nothing.
+  await swipe(page, 5, 35)
+  await swipe(page, 120, 380)
+  await page.waitForTimeout(300)
+  await expect(page).toHaveURL(/\/library\/exercises\/.+/)
+
+  // Same place as ← Back: the exercise list, then home.
+  await swipe(page, 5, 300)
+  await expect(page).toHaveURL(/\/library\/exercises$/)
+  await swipe(page, 5, 300)
   await expect(page).toHaveURL(/\/$/)
 })

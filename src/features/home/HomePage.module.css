@@ -159,6 +159,36 @@
   gap: var(--space-3);
 }
 
+.posterHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.posterHeader .posterTitle {
+  flex: 1;
+  text-align: center;
+}
+
+.weekArrow {
+  width: var(--tap-target);
+  height: var(--tap-target);
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--text-lg);
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.weekArrow:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
 .posterTitle {
   font-family: var(--font-display);
   font-size: var(--text-sm);
@@ -186,6 +216,28 @@
   min-height: 3.5rem;
   padding: var(--space-2) var(--space-4);
   background: var(--color-surface);
+}
+
+button.splitRow {
+  grid-template-columns: 8.5rem 1fr auto;
+  width: 100%;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button.splitRow::after {
+  content: '+';
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  color: var(--color-text-muted);
+}
+
+button.splitRow[aria-expanded='true']::after {
+  content: '−';
 }
 
 .splitDay {
@@ -239,6 +291,60 @@
 
 .upcoming {
   opacity: 0.45;
+}
+
+/* What a trained day held, unfolded under its row. */
+.overview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  background: var(--color-surface-raised);
+}
+
+.overviewWorkout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.overviewName {
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-accent-text);
+}
+
+.overviewList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.overviewList dt {
+  font-weight: 600;
+}
+
+.overviewList dd {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.overviewLink {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent-text);
+  text-decoration: none;
 }
 
 .record {

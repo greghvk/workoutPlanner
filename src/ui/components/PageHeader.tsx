@@ -9,7 +9,7 @@ type Props = {
 export function PageHeader({ title, backTo = '/' }: Props) {
   return (
     <header className={styles.header}>
-      <Link to={backTo} className={styles.back}>
+      <Link to={backTo} className={styles.back} data-back-link>
         ← Back
       </Link>
       <h1 className={styles.title}>

@@ -1,5 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import { Navigate, useNavigate, useParams } from 'react-router'
+import { Navigate, useLocation, useNavigate, useParams } from 'react-router'
 import { deleteSession, getSession } from '../../data/repos/sessions'
 import { ConfirmButton } from '../../ui/components/Button'
 import { PageHeader } from '../../ui/components/PageHeader'
@@ -15,6 +15,12 @@ const timeFormat = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '
 export function SessionDetailPage() {
   const { id = '' } = useParams()
   const navigate = useNavigate()
+  // Opened from the home page's week overview: Back returns there instead of to History.
+  const state: unknown = useLocation().state
+  const back =
+    state && typeof state === 'object' && 'back' in state && typeof state.back === 'string'
+      ? state.back
+      : '/history'
   const result = useLiveQuery(async () => ({ session: await getSession(id) }), [id])
   if (!result) return null
   const { session } = result
@@ -23,7 +29,7 @@ export function SessionDetailPage() {
 
   return (
     <>
-      <PageHeader title={session.workoutName ?? 'Workout'} backTo="/history" />
+      <PageHeader title={session.workoutName ?? 'Workout'} backTo={back} />
       <p className={styles.meta}>
         <span>{formatDay(session.date)}</span>
         <span>{timeFormat.format(session.startedAt)}</span>

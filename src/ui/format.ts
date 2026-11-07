@@ -76,6 +76,24 @@ export function formatDay(day: LocalDate, today: LocalDate = toLocalDate()): str
     : shortDateWithYear.format(date)
 }
 
+const dayMonth = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short' })
+
+/**
+ * A Monday-to-Sunday range: "5–11 Oct", "29 Sep – 5 Oct", with the year when it isn't this
+ * year's ("22–28 Dec 2025").
+ */
+export function formatWeekRange(
+  from: LocalDate,
+  to: LocalDate,
+  today: LocalDate = toLocalDate(),
+): string {
+  const [start, end] = [parseLocalDate(from), parseLocalDate(to)]
+  const year = (date: Date, show: boolean) => (show ? ` ${date.getFullYear()}` : '')
+  const endText = dayMonth.format(end) + year(end, to.slice(0, 4) !== today.slice(0, 4))
+  if (from.slice(0, 7) === to.slice(0, 7)) return `${start.getDate()}–${endText}`
+  return `${dayMonth.format(start)}${year(start, from.slice(0, 4) !== to.slice(0, 4))} – ${endText}`
+}
+
 /** "today", "yesterday", "3 days ago", then a date. */
 export function formatRelativeDay(day: LocalDate, today: LocalDate = toLocalDate()): string {
   const diff = dayNumberOf(today) - dayNumberOf(day)

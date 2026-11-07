@@ -66,6 +66,8 @@ Indexes: `SetEntry.sessionId`, `SetEntry.exerciseId`, `Session.startedAt`, `Sess
 - **Finishing a session with no sets discards it** instead of saving an empty workout.
 - **Personal records** compare each set with everything logged before it, including earlier sets in the same session. Nothing in an exercise's first session counts, since there is nothing to beat yet.
 - **Time since last set is derived** from the latest `SetEntry.createdAt` in the active session, so editing a set doesn't restart it and deleting the latest set falls back to the one before. Nothing extra is stored.
+- **The week shown on the home page is in the URL** (`/?week=-2`), so returning from a workout opened from the day overview lands on the same week. The session page takes its Back target from router state (`{ back }`), falling back to `/history`.
+- **Swipe back is ours only in the installed app** (`useSwipeBack`), where iOS offers none; in a browser tab it would fight the browser's own. It clicks the page's `data-back-link`, so it always matches ← Back. Other horizontal swipes (the week poster) ignore touches starting within `EDGE_SWIPE_PX` of the edge.
 - **Pinned workout controls** (`RevealBar`) follow the last scroll direction (`useScrollDirection`) and hide while the in-page original is on screen (`useInView`). Hidden bars use `visibility: hidden`, so they are also gone for screen readers and taps.
 - **Set notes are an optional, unindexed field**, so adding them needed no Dexie version bump; backups without notes still import.
 - **Archive, never hard-delete**, exercises and workouts referenced by history.
@@ -96,7 +98,7 @@ src/
     hooks/           small shared hooks
     styles/          tokens.css (colors, spacing, type), global.css
   features/
-    home/            front page: quote, this-week poster, latest PR, actions
+    home/            front page: quote, week poster (earlier weeks, day overview), latest PR, actions
     weight/          log + chart + list
     session/         start, active logging, previous-performance panel
     history/         sessions, exercise history/progress
@@ -110,7 +112,7 @@ src/
 
 | Path                                           | Screen                                            |
 | ---------------------------------------------- | ------------------------------------------------- |
-| `/`                                            | Home                                              |
+| `/`                                            | Home (`?week=-N` shows an earlier week)           |
 | `/session/start`                               | Pick a workout or start empty                     |
 | `/session/active`                              | Active session logging                            |
 | `/weight`                                      | Log weight + chart + list                         |

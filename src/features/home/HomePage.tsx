@@ -4,15 +4,15 @@ import { quotes } from '../../content/quotes'
 import { lastExportAt } from '../../data/backup'
 import { db } from '../../data/db'
 import { listPersonalRecords } from '../../data/repos/records'
-import { getActiveSession, listSessionsBetween } from '../../data/repos/sessions'
+import { getActiveSession } from '../../data/repos/sessions'
 import { getWeight } from '../../data/repos/weights'
-import { parseLocalDate, toLocalDate, weekOf } from '../../domain/dates'
+import { toLocalDate } from '../../domain/dates'
 import { quoteForDate } from '../../domain/quotes'
 import { formatElapsed, formatKg, formatRelativeDay, formatSet } from '../../ui/format'
 import { useNow } from '../../ui/hooks/useNow'
 import styles from './HomePage.module.css'
 import { HomeHints } from './HomeHints'
-import { weekRows } from './week'
+import { WeekPoster } from './WeekPoster'
 
 const weekdayFormat = new Intl.DateTimeFormat('en-GB', { weekday: 'long' })
 const dateFormat = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long' })
@@ -25,33 +25,21 @@ export function HomePage() {
   const quote = quoteForDate(today, quotes)
 
   const data = useLiveQuery(async () => {
-    const days = weekOf(todayDate)
-    const [active, weight, sessions, exercises, records, lastExport, workoutCount] =
-      await Promise.all([
-        getActiveSession(),
-        getWeight(todayDate),
-        listSessionsBetween(days[0], days[6]),
-        db.exercises.toArray(),
-        listPersonalRecords(),
-        lastExportAt(),
-        db.sessions.filter((s) => s.endedAt !== undefined).count(),
-      ])
-    const sets = await db.sets
-      .where('sessionId')
-      .anyOf(sessions.map((s) => s.id))
-      .toArray()
-    const names = new Map(exercises.map((e) => [e.id, e.name]))
+    const [active, weight, records, lastExport, workoutCount] = await Promise.all([
+      getActiveSession(),
+      getWeight(todayDate),
+      listPersonalRecords(),
+      lastExportAt(),
+      db.sessions.filter((s) => s.endedAt !== undefined).count(),
+    ])
     return {
       active,
       weight,
-      week: weekRows(days, todayDate, sessions, sets, names),
       latestRecord: records.at(-1),
       lastExport,
       workoutCount,
     }
   }, [todayDate])
-
-  const workoutsThisWeek = data?.week.filter((d) => d.status === 'done').length ?? 0
 
   return (
     <div className={styles.page}>
@@ -108,30 +96,7 @@ export function HomePage() {
         </ul>
       </nav>
 
-      {data && (
-        <section className={styles.poster} aria-label="This week">
-          <h2 className={styles.posterTitle}>
-            This week · {workoutsThisWeek} {workoutsThisWeek === 1 ? 'workout' : 'workouts'}
-          </h2>
-          <ol className={styles.split}>
-            {data.week.map((row) => (
-              <li key={row.date} className={`${styles.splitRow} ${styles[row.status]}`}>
-                <span className={styles.splitDay}>
-                  <span className={styles.splitDayName}>
-                    {weekdayFormat.format(parseLocalDate(row.date))}
-                  </span>
-                  <span className={styles.splitSets}>
-                    {row.setCount > 0
-                      ? `${row.setCount} ${row.setCount === 1 ? 'set' : 'sets'}`
-                      : ''}
-                  </span>
-                </span>
-                <span className={styles.splitLabel}>{row.label}</span>
-              </li>
-            ))}
-          </ol>
-        </section>
-      )}
+      <WeekPoster today={todayDate} />
 
       {data?.latestRecord && (
         <Link

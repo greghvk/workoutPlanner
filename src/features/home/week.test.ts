@@ -1,23 +1,29 @@
 import { describe, expect, it } from 'vitest'
 import { weekOf } from '../../domain/dates'
-import type { Session, SetEntry } from '../../domain/model'
-import { weekRows } from './week'
+import type { Exercise, Session, SetEntry } from '../../domain/model'
+import { weekAt, weekRows } from './week'
 
-const session = (id: string, date: string, workoutName?: string, ended = true): Session => ({
+const session = (
+  id: string,
+  date: string,
+  workoutName?: string,
+  ended = true,
+  exerciseIds: string[] = [],
+): Session => ({
   id,
   date,
   workoutName,
-  exerciseIds: [],
+  exerciseIds,
   startedAt: 0,
   endedAt: ended ? 1 : undefined,
   updatedAt: 0,
 })
-const set = (sessionId: string, exerciseId: string): SetEntry => ({
+const set = (sessionId: string, exerciseId: string, order = 1, reps = 5): SetEntry => ({
   id: `${sessionId}-${Math.random()}`,
   sessionId,
   exerciseId,
-  order: 1,
-  reps: 5,
+  order,
+  reps,
   weightKg: 50,
   createdAt: 0,
   updatedAt: 0,
@@ -25,9 +31,17 @@ const set = (sessionId: string, exerciseId: string): SetEntry => ({
 
 describe('weekRows', () => {
   const days = weekOf('2026-10-08') // Mon 5 – Sun 11 Oct
+  const exercise = (id: string, name: string): Exercise => ({
+    id,
+    name,
+    type: 'weight_reps',
+    archived: false,
+    createdAt: 0,
+    updatedAt: 0,
+  })
   const names = new Map([
-    ['bench', 'Bench'],
-    ['dips', 'Dips'],
+    ['bench', exercise('bench', 'Bench')],
+    ['dips', exercise('dips', 'Dips')],
   ])
 
   it('labels trained, rest, today and upcoming days', () => {
@@ -60,5 +74,37 @@ describe('weekRows', () => {
       ['upcoming', '', 0],
       ['upcoming', '', 0],
     ])
+  })
+
+  it("groups a day's sets by workout and exercise, in the session's order", () => {
+    const [monday] = weekRows(
+      days,
+      '2026-10-08',
+      [session('a', '2026-10-05', 'Push Day', true, ['dips', 'bench'])],
+      [set('a', 'bench', 2, 6), set('a', 'dips', 3, 8), set('a', 'bench', 1, 5)],
+      names,
+    )
+    expect(
+      monday.workouts.map((w) => [
+        w.name,
+        w.exercises.map((e) => [e.exercise.name, e.sets.map((s) => s.reps)]),
+      ]),
+    ).toEqual([
+      [
+        'Push Day',
+        [
+          ['Dips', [8]],
+          ['Bench', [5, 6]],
+        ],
+      ],
+    ])
+  })
+})
+
+describe('weekAt', () => {
+  it('steps back whole weeks from the current one', () => {
+    expect(weekAt('2026-10-08', 0)[0]).toBe('2026-10-05')
+    expect(weekAt('2026-10-08', -1)).toEqual(weekOf('2026-09-28'))
+    expect(weekAt('2026-10-08', -5)[6]).toBe('2026-09-06')
   })
 })
